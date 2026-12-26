@@ -72,7 +72,7 @@ Backend, login, a CMS, a file system, and saving window positions between visits
 - **FR-2.1** The menu bar shows the logo, the name of the app in front (Finder when there is none), File, View, Go, Window, Help, a wifi icon, and a clock in the format `Sat Dec 26 3:04 PM`.
 - **FR-2.2** Each menu opens on click. While one is open, hovering another switches to it. Escape or a click outside closes it.
 - **FR-2.3** Menu commands act on the app. Commands with nothing to act on are disabled.
-- **FR-2.4** The dock shows Projects, Profile, Resume, Spotify, Terminal, Calendar, Mail and LinkedIn, then a divider and the Trash. The calendar icon shows today's date.
+- **FR-2.4** The dock shows Projects, Browser, Profile, Resume, Spotify, Terminal, Calendar, Mail and LinkedIn, then a divider and the Trash. The calendar icon shows today's date.
 - **FR-2.5** Clicking an app opens it, restores it if minimised, or focuses it if already open.
 - **FR-2.6** Every dock icon opens a window on this site. None sends the visitor to a page that asks them to sign in.
 - **FR-2.7** A dot marks running apps, and a label names the hovered item.
@@ -94,13 +94,15 @@ Backend, login, a CMS, a file system, and saving window positions between visits
 
 - **FR-4.1 Projects** A Finder-style window with a sidebar for all projects, software and games. Each project has a cover, title, dates, description, tools, and links to code and a demo where they exist. A cover that fails to load is replaced.
 - **FR-4.2 Profile** The owner's profile shown as highlighted TypeScript, generated from the profile data.
-- **FR-4.3 Resume** The software and games resumes, drawn by the site so they scroll in every browser, with text that can be selected and links that work. They load from the portfolio's repo, so a CV updated there updates here. A copy on this site is used when that fails. Links open or download the PDF.
+- **FR-4.3 Resume** The software and games resumes, each in a designed and a plain version, drawn by the site so they scroll in every browser, with text that can be selected and links that work. They load from the portfolio's repo, so a CV updated there updates here. A copy on this site is used when that fails. Links open or download the PDF.
 - **FR-4.4 Spotify** An embedded playlist with a loading state. Spotify only plays previews to visitors who are not signed in, so the window says so and links to the full playlist.
 - **FR-4.5 Terminal** See FR-5.
 - **FR-4.6 LinkedIn** The profile's headline, about, education, certificates and skills, readable without an account, with a link for people who want to connect.
 - **FR-4.7 Mail** A message to the owner, finished in the visitor's mail app or Gmail. The address can be copied.
 - **FR-4.8 Calendar** A month view with today marked, and the projects and studies of the month shown.
 - **FR-4.9 Trash** Lists the files thrown away and can put them back. Trying to delete one, or empty the Trash, is refused with a joke. Insisting brings new jokes, then the file returns to the desktop. Nothing is ever deleted.
+
+- **FR-4.10 Browser** Tabs, an address bar, Back, Forward and Reload. Typing a web address opens the site, and anything else searches Google. Back and Forward also follow links clicked inside a page. A new tab shows the time, a search box and eight sites that need no account. Sites known to refuse being shown inside another site are named, with a link that opens them in a real tab, and every page has that link too. YouTube videos and playlists play from a pasted link, because YouTube keeps the rest of its site out of other sites. A page can't take over the tab this site is in.
 
 ### FR-5 Terminal
 
@@ -137,7 +139,9 @@ Backend, login, a CMS, a file system, and saving window positions between visits
 | A11 | Trash | The bin grows as a file comes near and squashes as it swallows one. Files fly back out to the desktop |
 | A12 | Refusal | The box pops in, then shakes its head. The delete button shrinks each time |
 | A13 | Battery | The level refills on a spring and the bolt pops in when the charger is connected |
-| A14 | Tab icon | The moon rises over the mountain, then stars twinkle and a shooting star passes. It rests in a background tab and with reduced motion |
+| A14 | Tab icon | The C sweeps round and its dot pops in, once, as the site opens. With reduced motion it is simply there |
+| A15 | Browser | Tabs grow and shrink as they open and close. The start page's sites arrive one after another |
+| A16 | Cursor | A pixel arrow turns into a hand over links with a quick pop, and shrinks a little while pressed. Mouse only |
 
 ## 6. Architecture
 
@@ -150,14 +154,16 @@ src/
     apps.js           registry: id, title, icon, default size, component
     files.js          the files on the desktop
     roasts.js         what the Trash says when someone tries to delete them
+    cursor.js         which hand the cursor shows over links
+    sites.js          the browser's start page, and the sites that refuse to open in it
   context/            window state (reducer), Trash state, and their hooks
   hooks/              viewport size, battery
   lib/genie.js        maths for the genie warp
-  lib/liveIcon.js     the moving icon in the browser tab
+  lib/liveIcon.js     draws the tab icon in as the site opens
   components/
     boot/  desktop/  dock/  icons/  menubar/  window/
   apps/
-    calendar/  linkedin/  mail/  profile/  projects/  resume/  spotify/  terminal/  trash/
+    browser/  calendar/  linkedin/  mail/  profile/  projects/  resume/  spotify/  terminal/  trash/
   styles/             tokens and global styles
 ```
 
