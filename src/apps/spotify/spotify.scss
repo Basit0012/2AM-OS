@@ -1,6 +1,27 @@
 .spotify {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   height: 100%;
+
+  &__player {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+
+  &__bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    background: var(--sidebar-bg);
+    border-top: 1px solid var(--hairline);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: #c6c6cb;
+  }
 
   &__loading {
     position: absolute;
