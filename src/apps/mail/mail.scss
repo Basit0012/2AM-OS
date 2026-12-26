@@ -1,0 +1,64 @@
+.mail {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-size: 0.875rem;
+
+  &__bar {
+    flex: none;
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--sidebar-bg);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  &__field {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    margin-inline: 16px;
+    border-bottom: 1px solid var(--hairline);
+
+    > span:first-child {
+      color: var(--text-dim);
+    }
+
+    .push-button {
+      margin-left: auto;
+    }
+  }
+
+  &__address {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: text;
+  }
+
+  input,
+  textarea {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    outline: none; // the caret shows the focus, as it does in Mail
+  }
+
+  textarea {
+    padding: 14px 16px;
+    line-height: 1.5;
+    resize: none;
+  }
+
+  // Smaller text makes iPhones zoom in when a field is tapped.
+  @media (pointer: coarse) {
+    input,
+    textarea {
+      font-size: 1rem;
+    }
+  }
+}
