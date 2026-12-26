@@ -1,30 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Contexa OS</title>
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1d1f5c" />
-      <stop offset="0.42" stop-color="#6a4bb0" />
-      <stop offset="0.68" stop-color="#ef7f9d" />
-      <stop offset="0.86" stop-color="#ffc48a" />
-    </linearGradient>
-    <linearGradient id="moon" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" />
-      <stop offset="1" stop-color="#ffe6c4" />
-    </linearGradient>
-    <linearGradient id="ridge" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#4b2a6b" />
-      <stop offset="1" stop-color="#17123a" />
-    </linearGradient>
-    <!-- The rounded square of a macOS app icon -->
-    <clipPath id="tile">
-      <path d="M22 0H42C57.5 0 64 6.5 64 22V42C64 57.5 57.5 64 42 64H22C6.5 64 0 57.5 0 42V22C0 6.5 6.5 0 22 0Z" />
-    </clipPath>
-  </defs>
-  <g clip-path="url(#tile)">
-    <rect width="64" height="64" fill="url(#sky)" />
-    <!-- A crescent moon that is also the C of Contexa -->
-    <path d="M44.3 15.3A17 17 0 1 0 44.3 38.7A12.5 12.5 0 1 1 44.3 15.3Z" fill="url(#moon)" />
-    <!-- Catalina -->
-    <path d="M-2 57L8 50.5L15 53L25 46L31 49L46 41.5L53 48L57 47L66 54V66H-2Z" fill="url(#ridge)" />
-  </g>
+  <!-- The rounded square of a macOS app icon, the C of Contexa, and the dot that marks a running app in the dock -->
+  <path d="M22 0H42C57.5 0 64 6.5 64 22V42C64 57.5 57.5 64 42 64H22C6.5 64 0 57.5 0 42V22C0 6.5 6.5 0 22 0Z" fill="#17171a" />
+  <path d="M44.02 19.98A17 17 0 1 0 44.02 44.02" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" />
+  <circle cx="47" cy="32" r="5" fill="#0a84ff" />
 </svg>
