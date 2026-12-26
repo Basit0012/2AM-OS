@@ -1,4 +1,4 @@
-import { LuBriefcaseBusiness, LuGlobe, LuTelescope, LuWind } from 'react-icons/lu'
+import { LuBriefcaseBusiness, LuTelescope, LuWind } from 'react-icons/lu'
 import {
   SiExcalidraw,
   SiOpenstreetmap,
@@ -28,7 +28,6 @@ export const shortcuts = [
   { label: 'Three.js', url: 'https://threejs.org/examples/', icon: SiThreedotjs, color: '#1d1d1f' },
 ]
 
-export const fallbackIcon = LuGlobe
 
 export const searchUrl = (words) => `https://www.google.com/search?igu=1&q=${encodeURIComponent(words)}`
 

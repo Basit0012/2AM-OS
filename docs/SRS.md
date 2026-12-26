@@ -63,7 +63,7 @@ Backend, login, a CMS, a file system, and saving window positions between visits
 ### FR-1 Desktop and startup
 
 - **FR-1.1** The desktop fills the viewport with the wallpaper and never scrolls.
-- **FR-1.2** A startup screen (logo and progress bar) plays once per browser session. A click or key press skips it.
+- **FR-1.2** A startup screen (logo and progress bar) plays once per browser session. A click or key press skips it. Its bar starts to fill before any code has loaded, and a reload only finishes it quickly.
 - **FR-1.3** A Projects folder, Resume.pdf and a Skills folder sit on the desktop. One click selects, two open. A tap or Enter opens at once.
 - **FR-1.4** Desktop files can be dragged anywhere on the desktop. Dropping one on the Trash, or in its open window, throws it away. The Delete key does the same.
 
@@ -118,7 +118,7 @@ Backend, login, a CMS, a file system, and saving window positions between visits
 
 ## 4. Non-functional requirements
 
-- **NFR-1 Performance** Animations use `transform` and `opacity` wherever possible. App code loads on first open.
+- **NFR-1 Performance** Animations use `transform` and `opacity` wherever possible. The dock and menu bar look like frosted glass by using a wallpaper that was blurred once, never a live blur. App code loads on first open.
 - **NFR-2 Responsive** Usable from 360 px up. Below 768 px windows fill the screen and dragging is off.
 - **NFR-3 Accessibility** Every control is reachable by keyboard, has a name and shows focus. With `prefers-reduced-motion`, movement is replaced by short fades.
 - **NFR-4 Browsers** Current Chrome, Edge, Firefox and Safari.
