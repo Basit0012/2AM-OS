@@ -14,7 +14,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background-color: rgba(10, 20, 44, 0.28);
+    background-color: rgba(8, 20, 40, 0.42);
     backdrop-filter: blur(14px) saturate(1.3);
   }
 
@@ -53,8 +53,13 @@
     }
   }
 
-  &__menu--name .menubar__title {
+  &__menu--app .menubar__title {
     font-weight: 700;
+  }
+
+  &__battery {
+    width: 22px;
+    height: 22px;
   }
 
   &__wifi {
@@ -122,8 +127,10 @@
 
     // The dock covers these on a phone.
     &__menu--file,
+    &__menu--view,
     &__menu--window,
-    &__menu--terminal {
+    &__menu--help,
+    &__battery {
       display: none;
     }
   }

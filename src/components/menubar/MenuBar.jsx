@@ -1,8 +1,10 @@
 import { useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { FaApple } from 'react-icons/fa'
+import { BsBatteryFull } from 'react-icons/bs'
 import { MdWifi } from 'react-icons/md'
-import { profile } from '../../config/profile'
+import { getApp } from '../../config/apps'
+import { useWindows } from '../../context/windowsContext'
 import Clock from './Clock'
 import Menu from './Menu'
 import { useMenus } from './useMenus'
@@ -10,15 +12,18 @@ import './menubar.scss'
 
 const TITLES = [
   { id: 'apple', label: <FaApple aria-hidden />, name: 'Apple menu' },
-  { id: 'name', label: profile.name },
+  { id: 'app' }, // named after the app in front
   { id: 'file', label: 'File' },
+  { id: 'view', label: 'View' },
+  { id: 'go', label: 'Go' },
   { id: 'window', label: 'Window' },
-  { id: 'terminal', label: 'Terminal' },
+  { id: 'help', label: 'Help' },
 ]
 
 export default function MenuBar({ ready, onRestart }) {
   const [openId, setOpenId] = useState(null)
   const barRef = useRef(null)
+  const { activeId } = useWindows()
   const menus = useMenus({ onRestart })
 
   const closeMenu = ({ refocus = false } = {}) => {
@@ -64,13 +69,14 @@ export default function MenuBar({ ready, onRestart }) {
               onClick={() => setOpenId(openId === id ? null : id)}
               onPointerEnter={() => openId && setOpenId(id)}
             >
-              {label}
+              {id === 'app' ? (getApp(activeId)?.label ?? 'Finder') : label}
             </button>
             <Menu open={openId === id} items={menus[id]} onClose={closeMenu} />
           </div>
         ))}
       </nav>
       <div className="menubar__side menubar__side--right">
+        <BsBatteryFull className="menubar__battery" aria-hidden />
         <MdWifi className="menubar__wifi" aria-hidden />
         <Clock />
       </div>
