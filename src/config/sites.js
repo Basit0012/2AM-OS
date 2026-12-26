@@ -12,7 +12,7 @@ import {
 // and its page in the browser then all open the real site.
 const portfolioSite = null
 
-export const portfolio = portfolioSite ?? 'contexa://portfolio'
+export const portfolio = portfolioSite ?? 'os://portfolio'
 
 // The tiles on the browser's start page. Each of these opens without an account. YouTube only lets single videos and
 // playlists be shown, so its tile leads to a page that asks for a link.

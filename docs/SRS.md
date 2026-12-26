@@ -1,4 +1,4 @@
-# Software Requirements Specification: Contexa OS
+# Software Requirements Specification: 2AM OS
 
 | | |
 |---|---|

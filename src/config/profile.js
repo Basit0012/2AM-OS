@@ -183,14 +183,14 @@ export const projects = [
     repo: repo('Rental-Vehicle-System'),
   },
   {
-    id: 'contexa-os',
+    id: '2am-os',
     group: 'software',
-    title: 'Contexa OS',
+    title: '2AM OS',
     period: 'Dec 2026',
     description:
       'This site. A Mac-style desktop in the browser with draggable windows, a magnifying dock and a working terminal.',
-    image: '/projects/contexa-os.webp',
+    image: '/projects/2am-os.webp',
     tags: ['React', 'Motion', 'Sass', 'Vite'],
-    repo: repo('Contexa-OS'),
+    repo: repo('2AM-OS'),
   },
 ]

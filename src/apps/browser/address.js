@@ -18,7 +18,7 @@ export function toAddress(typed) {
   const text = typed.trim()
   if (!text) return null
   if (/^youtube$/i.test(text)) return 'https://www.youtube.com/'
-  if (/^(contexa:\/\/)?portfolio$/i.test(text)) return portfolio
+  if (/^(os:\/\/)?portfolio$/i.test(text)) return portfolio
   const written = /^https?:\/\//i.test(text) ? text : SITE.test(text) && !FILE_ENDINGS.test(text) ? `https://${text}` : null
   const url = written && parse(written)
   if (!url) return searchUrl(text)
@@ -56,11 +56,11 @@ export function toYoutubeAddress(typed) {
  */
 export function toPage(address, here = window.location.host) {
   const url = parse(address)
-  if (url.protocol === 'contexa:') return { site: 'Portfolio', title: 'Portfolio', status: 'portfolio' }
+  if (url.protocol === 'os:') return { site: 'Portfolio', title: 'Portfolio', status: 'portfolio' }
   const { hostname } = url
   const site = hostname.replace(/^www\./, '')
 
-  if (url.host === here) return { site, title: 'Contexa OS', status: 'here' }
+  if (url.host === here) return { site, title: '2AM OS', status: 'here' }
 
   const player = youtubePlayer(url)
   if (player) return { site, title: 'YouTube', src: player }

@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Contexa OS</title>
-  <!-- The rounded square of a macOS app icon, the C of Contexa, and the dot that marks a running app in the dock -->
+  <title>2AM OS</title>
+  <!-- The rounded square of a macOS app icon, holding a clock at two -->
   <path d="M22 0H42C57.5 0 64 6.5 64 22V42C64 57.5 57.5 64 42 64H22C6.5 64 0 57.5 0 42V22C0 6.5 6.5 0 22 0Z" fill="#17171a" />
-  <path d="M44.02 19.98A17 17 0 1 0 44.02 44.02" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" />
-  <circle cx="47" cy="32" r="5" fill="#0a84ff" />
+  <circle cx="32" cy="32" r="24" fill="#fff" />
+  <path d="M32 15V32L43.3 25.5" fill="none" stroke="#17171a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="32" cy="32" r="5" fill="#0a84ff" />
 </svg>

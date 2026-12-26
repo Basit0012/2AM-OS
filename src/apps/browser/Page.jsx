@@ -86,7 +86,7 @@ export default function Page({ visit, shown, onLoad, onGo }) {
     return (
       <div className="browser__page" hidden={!shown}>
         <Notice title="You’re already here">
-          A Contexa OS inside a browser inside Contexa OS. One is plenty, or your laptop’s fan becomes the main feature.
+          2AM OS inside a browser inside 2AM OS. One is plenty, or your laptop’s fan becomes the main feature.
         </Notice>
       </div>
     )

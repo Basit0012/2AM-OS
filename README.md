@@ -1,6 +1,6 @@
-# Contexa OS
+# 2AM OS
 
-Live at [contexa-os.vercel.app](https://contexa-os.vercel.app). Every push to `main` updates it.
+Live at [2am-os.vercel.app](https://2am-os.vercel.app). Every push to `main` updates it.
 
 My corner of the web, built to work like macOS. My projects, resume and favourite songs each open in their own window. It has draggable windows, a magnifying dock, a genie effect, a working terminal, a small web browser and a Trash that refuses to delete anything. Built with React, Motion, Sass and Vite.
 
