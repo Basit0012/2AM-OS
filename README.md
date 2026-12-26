@@ -1,6 +1,6 @@
-# Basit's Desktop
+# Contexa OS
 
-The projects and resume of [Md Abdul Basit](https://basit0012.github.io/), on a desktop that works like macOS: draggable windows, a magnifying dock, a genie effect and a working terminal. Built with React, Motion, Sass and Vite.
+My corner of the web, built to work like macOS. My projects, resume and favourite songs each open in their own window. It has draggable windows, a magnifying dock, a genie effect and a working terminal. Built with React, Motion, Sass and Vite.
 
 Inspired by [ankurdotio/mac-os](https://github.com/ankurdotio/mac-os/).
 
@@ -16,8 +16,8 @@ npm run dev
 ## Change the content
 
 1. Edit `src/config/profile.js`. The name, links, skills, education, projects and playlist are all there, and every window, menu and terminal command reads from it.
-2. Replace `public/resume-software.pdf` and `public/resume-games.pdf`.
-3. To change the wallpaper, replace `public/andromeda-wallpaper.avif`, or change the file name in `src/components/desktop/desktop.scss` and `index.html`.
+2. The resumes load from [Basit-Portfolio](https://github.com/Basit0012/Basit-Portfolio/tree/main/public/cv). Push a new CV there under the same file name and it shows up here within about five minutes. The PDFs in `public/` are spares for when GitHub can't be reached.
+3. To change the wallpaper, replace `public/catalina-wallpaper.avif`, or change the file name in `src/components/desktop/desktop.scss` and `index.html`.
 
 ## Put it online
 
