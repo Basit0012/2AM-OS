@@ -64,17 +64,19 @@ Backend, login, a CMS, a file system, and saving window positions between visits
 
 - **FR-1.1** The desktop fills the viewport with the wallpaper and never scrolls.
 - **FR-1.2** A startup screen (logo and progress bar) plays once per browser session. A click or key press skips it.
-- **FR-1.3** A Projects folder and Resume.pdf sit on the desktop. One click selects, two open. A tap or Enter opens at once.
+- **FR-1.3** A Projects folder, Resume.pdf and a Skills folder sit on the desktop. One click selects, two open. A tap or Enter opens at once.
+- **FR-1.4** Desktop files can be dragged anywhere on the desktop. Dropping one on the Trash, or in its open window, throws it away. The Delete key does the same.
 
 ### FR-2 Menu bar and dock
 
-- **FR-2.1** The menu bar shows the logo, the name of the app in front (Finder when there is none), File, View, Go, Window, Help, battery and wifi icons, and a clock in the format `Sat Dec 26 3:04 PM`.
+- **FR-2.1** The menu bar shows the logo, the name of the app in front (Finder when there is none), File, View, Go, Window, Help, a wifi icon, and a clock in the format `Sat Dec 26 3:04 PM`.
 - **FR-2.2** Each menu opens on click. While one is open, hovering another switches to it. Escape or a click outside closes it.
 - **FR-2.3** Menu commands act on the app. Commands with nothing to act on are disabled.
-- **FR-2.4** The dock shows Projects, Profile, Resume, Spotify, Terminal, Calendar, Mail and LinkedIn. The calendar icon shows today's date.
+- **FR-2.4** The dock shows Projects, Profile, Resume, Spotify, Terminal, Calendar, Mail and LinkedIn, then a divider and the Trash. The calendar icon shows today's date.
 - **FR-2.5** Clicking an app opens it, restores it if minimised, or focuses it if already open.
 - **FR-2.6** Every dock icon opens a window on this site. None sends the visitor to a page that asks them to sign in.
 - **FR-2.7** A dot marks running apps, and a label names the hovered item.
+- **FR-2.8** The battery shows the visitor's real charge, and changes as they plug in, unplug or run low. Browsers that don't share it (Safari and Firefox) show no battery. Phones leave it out to save room.
 
 ### FR-3 Window management
 
@@ -98,10 +100,11 @@ Backend, login, a CMS, a file system, and saving window positions between visits
 - **FR-4.6 LinkedIn** The profile's headline, about, education, certificates and skills, readable without an account, with a link for people who want to connect.
 - **FR-4.7 Mail** A message to the owner, finished in the visitor's mail app or Gmail. The address can be copied.
 - **FR-4.8 Calendar** A month view with today marked, and the projects and studies of the month shown.
+- **FR-4.9 Trash** Lists the files thrown away and can put them back. Trying to delete one, or empty the Trash, is refused with a joke. Insisting brings new jokes, then the file returns to the desktop. Nothing is ever deleted.
 
 ### FR-5 Terminal
 
-- **FR-5.1** Commands: `help`, `about`, `skills`, `projects`, `education`, `certificates`, `contact`, `website`, `github`, `resume`, `social`, `echo`, `open`, `date`, `clear`.
+- **FR-5.1** Commands: `help`, `about`, `skills`, `projects`, `education`, `certificates`, `contact`, `github`, `resume`, `social`, `echo`, `open`, `date`, `clear`.
 - **FR-5.2** Up and Down walk the command history. Tab completes a command. Ctrl+L clears.
 - **FR-5.3** An unknown command prints an error that points to `help`.
 
@@ -131,6 +134,10 @@ Backend, login, a CMS, a file system, and saving window positions between visits
 | A8 | Focus and drag | Shadow deepens and window buttons take colour |
 | A9 | Menus and dock labels | Quick scale and fade from the anchor |
 | A10 | App content | Projects arrive in a quick stagger once their window has landed |
+| A11 | Trash | The bin grows as a file comes near and squashes as it swallows one. Files fly back out to the desktop |
+| A12 | Refusal | The box pops in, then shakes its head. The delete button shrinks each time |
+| A13 | Battery | The level refills on a spring and the bolt pops in when the charger is connected |
+| A14 | Tab icon | The moon rises over the mountain, then stars twinkle and a shooting star passes. It rests in a background tab and with reduced motion |
 
 ## 6. Architecture
 
@@ -140,14 +147,17 @@ src/
   App.jsx             startup screen, then the desktop
   config/
     profile.js        all personal content
-    apps.js           registry: id, title, icon, default size, component or link
-  context/            window state (reducer) and its hooks
-  hooks/              viewport size, session flag
+    apps.js           registry: id, title, icon, default size, component
+    files.js          the files on the desktop
+    roasts.js         what the Trash says when someone tries to delete them
+  context/            window state (reducer), Trash state, and their hooks
+  hooks/              viewport size, battery
   lib/genie.js        maths for the genie warp
+  lib/liveIcon.js     the moving icon in the browser tab
   components/
     boot/  desktop/  dock/  icons/  menubar/  window/
   apps/
-    calendar/  linkedin/  mail/  profile/  projects/  resume/  spotify/  terminal/
+    calendar/  linkedin/  mail/  profile/  projects/  resume/  spotify/  terminal/  trash/
   styles/             tokens and global styles
 ```
 
@@ -165,11 +175,13 @@ src/
 
 ## 7. Acceptance checklist
 
-1. Each of the five apps opens from the dock, shows its content and closes.
+1. Each app opens from the dock, shows its content and closes.
 2. A minimised terminal still has its history after being restored.
 3. With three windows open, clicking the rear one brings it to the front.
 4. Zoom returns a window to its exact previous size and position.
 5. A window drags smoothly across the Resume and Spotify frames.
 6. At 375 x 812 every app is readable and closable.
 7. With reduced motion on, nothing flies, bounces or warps.
-8. Lint and build pass, and the console shows no errors from the app.
+8. A file dropped on the Trash shows up in it, can't be deleted, and comes back to the desktop.
+9. The battery matches the laptop's, on charge and off it.
+10. Lint and build pass, and the console shows no errors from the app.
