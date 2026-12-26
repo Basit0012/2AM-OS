@@ -1,0 +1,57 @@
+.linkedin {
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 24px 24px 32px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  h1 {
+    font-size: 1.625rem;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  h2 {
+    margin-bottom: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hairline);
+
+    > p + p {
+      margin-top: 8px;
+    }
+
+    .push-button {
+      margin-top: 12px;
+    }
+  }
+
+  &__header .push-button {
+    gap: 7px;
+    margin-top: 14px;
+  }
+
+  &__role {
+    margin-top: 4px;
+    font-size: 1rem;
+  }
+
+  &__meta {
+    color: var(--text-dim);
+  }
+
+  &__entry + &__entry {
+    margin-top: 12px;
+  }
+}
