@@ -7,7 +7,7 @@
   &__wallpaper {
     position: absolute;
     inset: 0;
-    background: url(/andromeda-wallpaper.avif) center / cover no-repeat;
+    background: url(/catalina-wallpaper.avif) center / cover no-repeat;
   }
 
   &__windows {
@@ -19,58 +19,55 @@
   }
 }
 
-.intro {
+.desktop-icons {
   position: absolute;
-  top: calc(var(--menubar-height) + 28px);
-  left: 36px;
-  max-width: 24rem;
-  text-shadow: 0 1px 18px rgba(4, 14, 40, 0.55);
-
-  h1 {
-    margin-left: -0.05em; // lines the B up with the text under it
-    font-size: clamp(5.5rem, 9.5vw, 9rem);
-    font-weight: 650;
-    line-height: 0.95;
-    letter-spacing: -0.055em;
-  }
-
-  &__role {
-    margin-top: 14px;
-    font-size: 1.25rem;
-    font-weight: 500;
-    letter-spacing: -0.015em;
-  }
-
-  &__status {
-    margin-top: 4px;
-    font-size: 0.9375rem;
-    color: rgba(255, 255, 255, 0.8);
-  }
-
-  &__actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 18px;
-    text-shadow: none;
-
-    .push-button:not(.push-button--primary) {
-      background-color: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(16px);
-
-      &:hover {
-        background-color: rgba(255, 255, 255, 0.26);
-      }
-    }
-  }
+  top: calc(var(--menubar-height) + 14px);
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
 }
 
-@media (max-width: 767px) {
-  .intro {
-    left: 24px;
-    right: 24px;
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 92px;
+  cursor: default;
 
-    &__role {
-      font-size: 1.125rem;
+  &__picture {
+    width: 72px;
+    height: 72px;
+    padding: 4px;
+    border-radius: 8px;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
     }
+  }
+
+  &__label {
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.85),
+      0 0 7px rgba(0, 0, 0, 0.6);
+  }
+
+  &.is-selected &__picture {
+    background: rgba(255, 255, 255, 0.17);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  }
+
+  &.is-selected &__label {
+    background: #0a5fd0;
+    text-shadow: none;
   }
 }
