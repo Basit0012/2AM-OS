@@ -36,11 +36,88 @@
     }
   }
 
-  iframe {
+  &__loading {
+    margin: auto;
+    font-size: 0.875rem;
+    color: var(--text-dim);
+  }
+
+  &__pages {
     flex: 1;
-    width: 100%;
-    border: none;
-    background: #2a2a2a;
+    min-height: 0;
+    padding: 16px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: #39393c;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+
+  &__sheet {
+    position: relative;
+    margin-inline: auto;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+
+    + .resume__sheet {
+      margin-top: 16px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  // Invisible text over the drawing, so it can be selected and read aloud.
+  // PDF.js sets the variables. The rules come from its own pdf_viewer.css.
+  &__text {
+    --min-font-size: 1;
+    --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+    --min-font-size-inv: calc(1 / var(--min-font-size));
+
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    line-height: 1;
+    text-size-adjust: none;
+    transform-origin: 0 0;
+
+    :is(span, br) {
+      position: absolute;
+      color: transparent;
+      white-space: pre;
+      cursor: text;
+      transform-origin: 0% 0%;
+    }
+
+    > :not(.markedContent),
+    .markedContent span:not(.markedContent) {
+      --font-height: 0;
+      --scale-x: 1;
+      --rotate: 0deg;
+
+      font-size: calc(var(--text-scale-factor) * var(--font-height));
+      transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+    }
+
+    .markedContent {
+      display: contents;
+    }
+
+    ::selection {
+      color: transparent;
+      background: rgba(10, 132, 255, 0.3);
+    }
+  }
+
+  &__link {
+    position: absolute;
   }
 }
 
