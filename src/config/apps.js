@@ -15,6 +15,9 @@ import { profile } from './profile'
 
 // The dock, menus, terminal and window manager all read this list.
 // Every app opens inside the desktop, so nobody meets another site's sign-in page.
+// A window's code loads when it first opens. `load` fetches it a moment earlier, as the pointer nears its icon.
+const code = (load) => ({ load, component: lazy(load) })
+
 export const apps = [
   {
     id: 'projects',
@@ -22,7 +25,7 @@ export const apps = [
     title: 'Projects',
     icon: ProjectsIcon,
     size: { width: 900, height: 620 },
-    component: lazy(() => import('../apps/projects/Projects')),
+    ...code(() => import('../apps/projects/Projects')),
   },
   {
     id: 'browser',
@@ -30,7 +33,7 @@ export const apps = [
     title: 'Browser',
     icon: BrowserIcon,
     size: { width: 980, height: 660 },
-    component: lazy(() => import('../apps/browser/Browser')),
+    ...code(() => import('../apps/browser/Browser')),
   },
   {
     id: 'profile',
@@ -38,7 +41,7 @@ export const apps = [
     title: 'profile.config.ts',
     icon: ProfileIcon,
     size: { width: 720, height: 560 },
-    component: lazy(() => import('../apps/profile/Profile')),
+    ...code(() => import('../apps/profile/Profile')),
   },
   {
     id: 'resume',
@@ -46,7 +49,7 @@ export const apps = [
     title: 'Resume',
     icon: ResumeIcon,
     size: { width: 760, height: 640 },
-    component: lazy(() => import('../apps/resume/Resume')),
+    ...code(() => import('../apps/resume/Resume')),
   },
   {
     id: 'spotify',
@@ -54,7 +57,7 @@ export const apps = [
     title: 'Spotify',
     icon: SpotifyIcon,
     size: { width: 440, height: 520 },
-    component: lazy(() => import('../apps/spotify/Spotify')),
+    ...code(() => import('../apps/spotify/Spotify')),
   },
   {
     id: 'terminal',
@@ -62,7 +65,7 @@ export const apps = [
     title: `${profile.handle} - zsh`,
     icon: TerminalIcon,
     size: { width: 720, height: 460 },
-    component: lazy(() => import('../apps/terminal/Terminal')),
+    ...code(() => import('../apps/terminal/Terminal')),
   },
   {
     id: 'calendar',
@@ -70,7 +73,7 @@ export const apps = [
     title: 'Calendar',
     icon: CalendarIcon,
     size: { width: 720, height: 440 },
-    component: lazy(() => import('../apps/calendar/Calendar')),
+    ...code(() => import('../apps/calendar/Calendar')),
   },
   {
     id: 'mail',
@@ -78,7 +81,7 @@ export const apps = [
     title: 'New Message',
     icon: MailIcon,
     size: { width: 600, height: 440 },
-    component: lazy(() => import('../apps/mail/Mail')),
+    ...code(() => import('../apps/mail/Mail')),
   },
   {
     id: 'linkedin',
@@ -86,7 +89,7 @@ export const apps = [
     title: 'LinkedIn',
     icon: LinkedInIcon,
     size: { width: 640, height: 600 },
-    component: lazy(() => import('../apps/linkedin/LinkedIn')),
+    ...code(() => import('../apps/linkedin/LinkedIn')),
   },
   {
     id: 'trash',
@@ -95,7 +98,7 @@ export const apps = [
     icon: TrashIcon,
     bare: true, // a shape of its own rather than a rounded tile, set apart at the end of the dock
     size: { width: 560, height: 380 },
-    component: lazy(() => import('../apps/trash/Trash')),
+    ...code(() => import('../apps/trash/Trash')),
   },
 ]
 

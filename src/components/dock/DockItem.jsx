@@ -63,7 +63,10 @@ export default function DockItem({ app, size, pointerX }) {
         className="dock__button"
         aria-label={isRunning ? `${app.label}, running` : app.label}
         onClick={launch}
-        onPointerEnter={(event) => event.pointerType === 'mouse' && setLabelled(true)}
+        onPointerEnter={(event) => {
+          app.load().catch(() => {}) // opening the window reports a failure
+          if (event.pointerType === 'mouse') setLabelled(true)
+        }}
         onPointerLeave={() => setLabelled(false)}
         onFocus={(event) => event.target.matches(':focus-visible') && setLabelled(true)}
         onBlur={() => setLabelled(false)}

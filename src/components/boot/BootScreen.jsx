@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { motion } from 'motion/react'
-import { FaApple } from 'react-icons/fa'
 import './boot.scss'
 
+// index.html draws this same screen before any code has loaded, so change both together.
 export default function BootScreen({ onDone }) {
   useEffect(() => {
     window.addEventListener('keydown', onDone)
@@ -18,20 +18,15 @@ export default function BootScreen({ onDone }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6, ease: 'easeInOut' }}
     >
-      <motion.div
-        className="boot__logo"
-        initial={{ opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-      >
-        <FaApple aria-hidden />
-      </motion.div>
+      <svg className="boot__logo" viewBox="0 0 384 512" aria-hidden>
+        <use href="#apple-logo" />
+      </svg>
       <div className="boot__track">
         <motion.div
           className="boot__bar"
           initial={{ scaleX: 0 }}
           animate={{ scaleX: [0, 0.35, 0.5, 1] }}
-          transition={{ duration: 1.5, delay: 0.35, times: [0, 0.4, 0.65, 1], ease: 'easeInOut' }}
+          transition={{ duration: 1.5, delay: 0.1, times: [0, 0.4, 0.65, 1], ease: 'easeInOut' }}
           onAnimationComplete={onDone}
         />
       </div>

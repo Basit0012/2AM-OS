@@ -8,6 +8,15 @@
     position: absolute;
     inset: 0;
     background: url(/catalina-wallpaper.avif) center / cover no-repeat;
+
+    // Smaller files where the screen can't show more. index.html fetches the same ones early.
+    @media (max-width: 1536px) and (max-resolution: 1.26dppx), (max-width: 1920px) and (max-resolution: 1.01dppx) {
+      background-image: url(/catalina-wallpaper-1920.avif);
+    }
+
+    @media (max-width: 500px) and (orientation: portrait) {
+      background-image: url(/catalina-wallpaper-phone.avif);
+    }
   }
 
   &__windows {
