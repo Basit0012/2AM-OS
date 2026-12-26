@@ -1,4 +1,4 @@
-# Software Requirements Specification: Basit's Desktop
+# Software Requirements Specification: Contexa OS
 
 | | |
 |---|---|
@@ -64,16 +64,16 @@ Backend, login, a CMS, a file system, and saving window positions between visits
 
 - **FR-1.1** The desktop fills the viewport with the wallpaper and never scrolls.
 - **FR-1.2** A startup screen (logo and progress bar) plays once per browser session. A click or key press skips it.
-- **FR-1.3** The desktop shows the owner's name, role and availability, with buttons for projects and the resume. Windows first open beside it when there is room.
+- **FR-1.3** A Projects folder and Resume.pdf sit on the desktop. One click selects, two open. A tap or Enter opens at once.
 
 ### FR-2 Menu bar and dock
 
-- **FR-2.1** The menu bar shows the logo, owner name, File, Window, Terminal, wifi icon and a clock in the format `Sat Dec 26 3:04 PM`.
+- **FR-2.1** The menu bar shows the logo, the name of the app in front (Finder when there is none), File, View, Go, Window, Help, battery and wifi icons, and a clock in the format `Sat Dec 26 3:04 PM`.
 - **FR-2.2** Each menu opens on click. While one is open, hovering another switches to it. Escape or a click outside closes it.
 - **FR-2.3** Menu commands act on the app. Commands with nothing to act on are disabled.
-- **FR-2.4** The dock shows Projects, Profile, Resume, Spotify and Terminal, then a divider, then the links that leave the site: Calendar, Mail and LinkedIn. The calendar icon shows today's date.
+- **FR-2.4** The dock shows Projects, Profile, Resume, Spotify, Terminal, Calendar, Mail and LinkedIn. The calendar icon shows today's date.
 - **FR-2.5** Clicking an app opens it, restores it if minimised, or focuses it if already open.
-- **FR-2.6** Calendar, Mail and LinkedIn open their link.
+- **FR-2.6** Every dock icon opens a window on this site. None sends the visitor to a page that asks them to sign in.
 - **FR-2.7** A dot marks running apps, and a label names the hovered item.
 
 ### FR-3 Window management
@@ -92,9 +92,12 @@ Backend, login, a CMS, a file system, and saving window positions between visits
 
 - **FR-4.1 Projects** A Finder-style window with a sidebar for all projects, software and games. Each project has a cover, title, dates, description, tools, and links to code and a demo where they exist. A cover that fails to load is replaced.
 - **FR-4.2 Profile** The owner's profile shown as highlighted TypeScript, generated from the profile data.
-- **FR-4.3 Resume** The software and games resumes in the browser's PDF viewer, with a switch between them and links to open or download.
-- **FR-4.4 Spotify** An embedded playlist with a loading state.
+- **FR-4.3 Resume** The software and games resumes, drawn by the site so they scroll in every browser, with text that can be selected and links that work. They load from the portfolio's repo, so a CV updated there updates here. A copy on this site is used when that fails. Links open or download the PDF.
+- **FR-4.4 Spotify** An embedded playlist with a loading state. Spotify only plays previews to visitors who are not signed in, so the window says so and links to the full playlist.
 - **FR-4.5 Terminal** See FR-5.
+- **FR-4.6 LinkedIn** The profile's headline, about, education, certificates and skills, readable without an account, with a link for people who want to connect.
+- **FR-4.7 Mail** A message to the owner, finished in the visitor's mail app or Gmail. The address can be copied.
+- **FR-4.8 Calendar** A month view with today marked, and the projects and studies of the month shown.
 
 ### FR-5 Terminal
 
@@ -144,7 +147,7 @@ src/
   components/
     boot/  desktop/  dock/  icons/  menubar/  window/
   apps/
-    projects/  profile/  resume/  spotify/  terminal/
+    calendar/  linkedin/  mail/  profile/  projects/  resume/  spotify/  terminal/
   styles/             tokens and global styles
 ```
 
