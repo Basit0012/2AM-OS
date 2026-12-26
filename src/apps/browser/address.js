@@ -1,4 +1,4 @@
-import { refusing, searchUrl } from '../../config/sites'
+import { portfolio, refusing, searchUrl } from '../../config/sites'
 
 // Names like `node.js` look like a site's address but are searches.
 const FILE_ENDINGS = /\.(js|jsx|ts|tsx|py|cpp|cs|css|html|json|txt|pdf|exe|zip)$/i
@@ -18,6 +18,7 @@ export function toAddress(typed) {
   const text = typed.trim()
   if (!text) return null
   if (/^youtube$/i.test(text)) return 'https://www.youtube.com/'
+  if (/^(contexa:\/\/)?portfolio$/i.test(text)) return portfolio
   const written = /^https?:\/\//i.test(text) ? text : SITE.test(text) && !FILE_ENDINGS.test(text) ? `https://${text}` : null
   const url = written && parse(written)
   if (!url) return searchUrl(text)
@@ -50,11 +51,12 @@ export function toYoutubeAddress(typed) {
 }
 
 /**
- * How to show an address: `src` for the frame, or a `status` of 'refused', 'youtube' or 'here' when it can't be framed.
+ * How to show an address: `src` for the frame, or a `status` of 'portfolio', 'refused', 'youtube' or 'here' when it can't be framed.
  * Some sites only allow a certain version of themselves inside another site, so those are swapped in.
  */
 export function toPage(address, here = window.location.host) {
   const url = parse(address)
+  if (url.protocol === 'contexa:') return { site: 'Portfolio', title: 'Portfolio', status: 'portfolio' }
   const { hostname } = url
   const site = hostname.replace(/^www\./, '')
 

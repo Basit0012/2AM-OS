@@ -1,4 +1,4 @@
-import { LuGlobe, LuTelescope, LuWind } from 'react-icons/lu'
+import { LuBriefcaseBusiness, LuGlobe, LuTelescope, LuWind } from 'react-icons/lu'
 import {
   SiExcalidraw,
   SiOpenstreetmap,
@@ -8,9 +8,16 @@ import {
   SiYoutube,
 } from 'react-icons/si'
 
+// My portfolio. When it goes online, write its https address here in place of null: the tile, the address bar
+// and its page in the browser then all open the real site.
+const portfolioSite = null
+
+export const portfolio = portfolioSite ?? 'contexa://portfolio'
+
 // The tiles on the browser's start page. Each of these opens without an account. YouTube only lets single videos and
 // playlists be shown, so its tile leads to a page that asks for a link.
 export const shortcuts = [
+  { label: 'Portfolio', url: portfolio, icon: LuBriefcaseBusiness, color: '#ffd400', ink: '#0b0b0d' },
   { label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Special:Random', icon: SiWikipedia, color: '#3a3d44' },
   { label: 'YouTube', url: 'https://www.youtube.com/', icon: SiYoutube, color: '#e02020' },
   { label: 'Maps', url: 'https://www.openstreetmap.org/', icon: SiOpenstreetmap, color: '#4d8a3f' },

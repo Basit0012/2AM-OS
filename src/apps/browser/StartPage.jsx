@@ -43,10 +43,10 @@ export default function StartPage({ shown, onGo }) {
         />
       </form>
       <motion.ul className="start__sites" variants={listVariants} initial="hidden" animate="shown">
-        {shortcuts.map(({ label, url, icon: Icon, color }) => (
+        {shortcuts.map(({ label, url, icon: Icon, color, ink }) => (
           <motion.li key={url} variants={tileVariants}>
             <button type="button" onClick={() => onGo(url)}>
-              <span style={{ background: color }}>
+              <span style={{ background: color, color: ink }}>
                 <Icon aria-hidden />
               </span>
               {label}

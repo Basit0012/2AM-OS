@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { LuArrowLeft, LuArrowRight, LuExternalLink, LuGlobe, LuLock, LuPlus, LuRotateCw, LuSearch, LuX } from 'react-icons/lu'
+import { LuArrowLeft, LuArrowRight, LuBriefcaseBusiness, LuExternalLink, LuGlobe, LuLock, LuPlus, LuRotateCw, LuSearch, LuX } from 'react-icons/lu'
 import { shortcuts } from '../../config/sites'
 import { toAddress, toPage } from './address'
 import Page from './Page'
@@ -12,8 +12,9 @@ import './browser.scss'
 /** A tab's name and icon. A page's own title can't be read from outside it. */
 function describe({ address }) {
   if (!address) return { title: 'New Tab', icon: LuGlobe }
-  const { title, search } = toPage(address)
-  const shortcut = shortcuts.find(({ url }) => new URL(url).host === new URL(address).host)
+  const { title, search, status } = toPage(address)
+  if (status === 'portfolio') return { title, icon: LuBriefcaseBusiness }
+  const shortcut = shortcuts.find(({ url }) => new URL(url).origin === new URL(address).origin)
   return { title: shortcut?.label ?? title, icon: search ? LuSearch : (shortcut?.icon ?? LuGlobe) }
 }
 
@@ -133,7 +134,7 @@ export default function Browser({ isActive }) {
             spellCheck={false}
           />
         </form>
-        {here.address && (
+        {here.address?.startsWith('https:') && (
           <a className="browser__tool" href={here.address} target="_blank" rel="noreferrer" aria-label="Open this page in a real tab">
             <LuExternalLink aria-hidden />
           </a>

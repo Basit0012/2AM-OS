@@ -393,7 +393,7 @@
 
   &__sites {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 76px));
+    grid-template-columns: repeat(9, minmax(0, 76px));
     gap: 8px;
     justify-content: center;
     width: 100%;
@@ -433,9 +433,9 @@
     }
   }
 
-  @container (max-width: 720px) {
+  @container (max-width: 800px) {
     &__sites {
-      grid-template-columns: repeat(4, minmax(0, 76px));
+      grid-template-columns: repeat(3, minmax(0, 84px));
     }
   }
 }

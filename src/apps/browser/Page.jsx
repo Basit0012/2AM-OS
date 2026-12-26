@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { LuExternalLink } from 'react-icons/lu'
 import { toPage, toYoutubeAddress } from './address'
+
+const Portfolio = lazy(() => import('./Portfolio'))
 
 // Pages can run and open tabs of their own, but can't take over the tab this site is in.
 const SANDBOX =
@@ -71,6 +73,15 @@ export default function Page({ visit, shown, onLoad, onGo }) {
   const [loaded, setLoaded] = useState(false)
   const page = toPage(visit.address)
 
+  if (page.status === 'portfolio') {
+    return (
+      <div className="browser__page" hidden={!shown}>
+        <Suspense fallback={null}>
+          <Portfolio />
+        </Suspense>
+      </div>
+    )
+  }
   if (page.status === 'here') {
     return (
       <div className="browser__page" hidden={!shown}>

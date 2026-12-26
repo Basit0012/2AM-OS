@@ -1,0 +1,239 @@
+// The look of the portfolio itself: Anton letters as wide as the page, on the colours of a Rubik's cube.
+.launch {
+  --ink: #0b0b0d;
+  --out: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --edge: clamp(16px, 3.2cqw, 32px);
+
+  height: 100%;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.45) transparent;
+  color: var(--ink);
+  background: #ffd400;
+  font-family: 'Host Grotesk Variable', var(--font-ui);
+  // The letters are sized by the page's width and height.
+  container-type: size;
+
+  &__hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(18px, 4cqh, 30px);
+    // The next section shows at the bottom edge, so it's clear there is more.
+    min-height: calc(100cqh - 34px);
+    padding: var(--edge);
+  }
+
+  // 2 is the width of BASIT in Anton, in parts of its size. 0.86 is the height of its capitals.
+  &__name {
+    --size: min((100cqw - 2 * var(--edge)) / 2, (100cqh - 170px) / 0.86);
+
+    display: flex;
+    height: 0.86em;
+    margin-left: -0.0381em;
+    font: 400 var(--size) / 1 'Anton', Impact, sans-serif;
+    isolation: isolate;
+  }
+
+  &__letter {
+    position: relative;
+  }
+
+  &__cut {
+    position: relative;
+    z-index: 2;
+    display: flow-root;
+    height: 100%;
+    clip-path: inset(-0.02em -0.1em);
+
+    i {
+      display: block;
+      margin-top: -0.0642em;
+      font-style: normal;
+      animation: launch-letter 0.75s var(--out) calc(var(--i) * 0.045s + 0.05s) backwards;
+    }
+  }
+
+  &__prop {
+    position: absolute;
+    left: calc(var(--x) * 1em);
+    bottom: calc(var(--y, 0) * 1em);
+    z-index: 4;
+    height: calc(var(--tall) * 1em);
+    transform-origin: 50% 96%;
+    user-select: none;
+    animation: launch-drop 0.85s cubic-bezier(0.3, 0.1, 0.3, 1) var(--late, 0.45s) backwards;
+
+    &--knight {
+      --tall: 0.349;
+      --x: 0.15;
+      --late: 0.55s;
+    }
+
+    &--ring {
+      --tall: 0.277;
+      --x: -0.153;
+      --y: 0.15;
+
+      z-index: 3;
+      pointer-events: none;
+
+      &.is-behind {
+        z-index: 1;
+      }
+    }
+
+    &--cube {
+      --tall: 0.317;
+      --x: 0.1;
+      --y: -0.02;
+      --late: 0.75s;
+
+      :is(span, img) {
+        display: block;
+        height: 100%;
+      }
+
+      img[hidden] {
+        display: none;
+      }
+
+      &:focus-visible {
+        outline-color: var(--ink);
+      }
+    }
+  }
+
+  &__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+
+    p {
+      font-size: clamp(1.125rem, 2.5cqw, 1.5rem);
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    button {
+      min-height: 44px;
+      padding-inline: 22px;
+      border-radius: 22px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--ink);
+      transition:
+        scale 0.2s,
+        background-color 0.2s;
+
+      &:hover {
+        background: #34343a;
+      }
+
+      &:active {
+        scale: 0.97;
+      }
+
+      &:focus-visible {
+        outline-color: var(--ink);
+      }
+
+      &.is-quiet {
+        color: inherit;
+        background: none;
+        box-shadow: inset 0 0 0 2px currentColor;
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.1);
+        }
+      }
+    }
+  }
+
+  &__sections {
+    list-style: none;
+    overflow: clip; // Anton's tall line would add a strip under the last one
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 10px 32px;
+      padding: var(--edge);
+      color: var(--ink);
+    }
+
+    [data-colour='orange'] {
+      background: #ff6b00;
+    }
+
+    [data-colour='red'] {
+      color: #fff;
+      background: #e3122b;
+    }
+
+    [data-colour='green'] {
+      background: #00a859;
+    }
+
+    h3 {
+      font: 400 clamp(3.5rem, 15cqw, 9rem) / 0.95 'Anton', Impact, sans-serif;
+      text-transform: uppercase;
+    }
+
+    p {
+      max-width: 30ch;
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__cut i,
+    &__prop {
+      animation: none;
+    }
+  }
+}
+
+@keyframes launch-letter {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes launch-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-160%) rotate(-10deg);
+  }
+
+  45% {
+    opacity: 1;
+    transform: none;
+  }
+
+  62% {
+    transform: translateY(-9%) rotate(2deg);
+  }
+
+  78% {
+    transform: none;
+  }
+
+  88% {
+    transform: translateY(-2%);
+  }
+}
