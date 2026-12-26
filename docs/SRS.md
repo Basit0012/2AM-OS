@@ -102,7 +102,7 @@ Backend, login, a CMS, a file system, and saving window positions between visits
 - **FR-4.8 Calendar** A month view with today marked, and the projects and studies of the month shown.
 - **FR-4.9 Trash** Lists the files thrown away and can put them back. Trying to delete one, or empty the Trash, is refused with a joke. Insisting brings new jokes, then the file returns to the desktop. Nothing is ever deleted.
 
-- **FR-4.10 Browser** Tabs, an address bar, Back, Forward and Reload. Typing a web address opens the site, and anything else searches Google. Back and Forward also follow links clicked inside a page. A new tab shows the time, a search box and eight sites that need no account. Sites known to refuse being shown inside another site are named, with a link that opens them in a real tab, and every page has that link too. YouTube videos and playlists play from a pasted link, because YouTube keeps the rest of its site out of other sites. A page can't take over the tab this site is in.
+- **FR-4.10 Browser** Tabs, an address bar, Back, Forward and Reload. Typing a web address opens the site, and anything else searches Google. Back and Forward also follow links clicked inside a page. A new tab shows the time, a search box and nine sites that need no account. The first is the portfolio: its own page here until it is online, then the real site. Sites known to refuse being shown inside another site are named, with a link that opens them in a real tab, and every page has that link too. YouTube videos and playlists play from a pasted link, because YouTube keeps the rest of its site out of other sites. A page can't take over the tab this site is in.
 
 ### FR-5 Terminal
 
