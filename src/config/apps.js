@@ -9,6 +9,7 @@ import {
   SpotifyIcon,
   TerminalIcon,
 } from '../components/icons/AppIcons'
+import TrashIcon from '../components/icons/TrashIcon'
 import { profile } from './profile'
 
 // The dock, menus, terminal and window manager all read this list.
@@ -77,6 +78,15 @@ export const apps = [
     icon: LinkedInIcon,
     size: { width: 640, height: 600 },
     component: lazy(() => import('../apps/linkedin/LinkedIn')),
+  },
+  {
+    id: 'trash',
+    label: 'Trash',
+    title: 'Trash',
+    icon: TrashIcon,
+    bare: true, // a shape of its own rather than a rounded tile, set apart at the end of the dock
+    size: { width: 560, height: 380 },
+    component: lazy(() => import('../apps/trash/Trash')),
   },
 ]
 

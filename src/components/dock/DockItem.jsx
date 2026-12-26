@@ -68,7 +68,7 @@ export default function DockItem({ app, size, pointerX }) {
         onFocus={(event) => event.target.matches(':focus-visible') && setLabelled(true)}
         onBlur={() => setLabelled(false)}
       >
-        <span ref={tileRef} className="dock__tile">
+        <span ref={tileRef} className={app.bare ? 'dock__tile dock__tile--bare' : 'dock__tile'}>
           <Icon />
         </span>
       </button>

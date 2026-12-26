@@ -120,3 +120,12 @@ export const DocumentIcon = () => (
     </text>
   </Tile>
 )
+
+export const SkillsIcon = () => (
+  <span className="stacked-icon">
+    <FolderIcon />
+    <svg viewBox="0 0 100 100" aria-hidden>
+      <path d="M38 48L26 59l12 11M62 48l12 11-12 11M54 45l-8 28" fill="none" stroke="#1668b8" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  </span>
+)

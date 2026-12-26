@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { motion, useMotionValue } from 'motion/react'
 import { apps } from '../../config/apps'
 import { useViewport } from '../../hooks/useViewport'
@@ -19,7 +20,7 @@ export default function Dock({ ready }) {
   const { width, isMobile } = useViewport()
 
   // On phones, shrink the icons until all of them fit.
-  const fitted = Math.floor((width - 78) / apps.length)
+  const fitted = Math.floor((width - 84) / apps.length)
   const iconSize = isMobile ? Math.min(52, fitted) : ICON_SIZE
 
   return (
@@ -35,7 +36,10 @@ export default function Dock({ ready }) {
         onPointerLeave={() => pointerX.set(Infinity)}
       >
         {apps.map((app) => (
-          <DockItem key={app.id} app={app} size={iconSize} pointerX={pointerX} />
+          <Fragment key={app.id}>
+            {app.bare && <span className="dock__divider" />}
+            <DockItem app={app} size={iconSize} pointerX={pointerX} />
+          </Fragment>
         ))}
       </motion.nav>
     </footer>
