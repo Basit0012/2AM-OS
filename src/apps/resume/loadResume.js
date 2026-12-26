@@ -18,10 +18,10 @@ async function load({ live, copy }) {
 
 /** The newest resume from the portfolio's repo, or the copy kept on this site when that can't be reached. */
 export function loadResume(resume) {
-  if (!loads.has(resume.id)) {
+  if (!loads.has(resume.copy)) {
     const loading = load(resume)
-    loads.set(resume.id, loading)
-    loading.catch(() => loads.delete(resume.id)) // so that trying again starts over
+    loads.set(resume.copy, loading)
+    loading.catch(() => loads.delete(resume.copy)) // so that trying again starts over
   }
-  return loads.get(resume.id)
+  return loads.get(resume.copy)
 }

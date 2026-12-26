@@ -6,9 +6,23 @@ import './resume.scss'
 
 const { resumes, fullName } = profile
 
+function Choice({ label, options, chosen, onChoose }) {
+  return (
+    <div className="resume__versions" role="group" aria-label={label}>
+      {options.map((option) => (
+        <button key={option.id} type="button" aria-pressed={option.id === chosen.id} onClick={() => onChoose(option.id)}>
+          {option.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 export default function Resume() {
-  const [resume, setResume] = useState(resumes[0])
-  const [file, setFile] = useState(null) // { id, blob, url }
+  const [choice, setChoice] = useState({ role: resumes[0].id, design: resumes[0].designs[0].id })
+  const role = resumes.find(({ id }) => id === choice.role)
+  const resume = role.designs.find(({ id }) => id === choice.design)
+  const [file, setFile] = useState(null) // { source, blob, url }
   const [failed, setFailed] = useState(false)
   const fail = useCallback(() => setFailed(true), [])
 
@@ -16,40 +30,30 @@ export default function Resume() {
     if (failed) return
     let cancelled = false
     loadResume(resume)
-      .then((loaded) => !cancelled && setFile({ id: resume.id, ...loaded }))
+      .then((loaded) => !cancelled && setFile({ source: resume.live, ...loaded }))
       .catch(() => !cancelled && setFailed(true))
     return () => {
       cancelled = true
     }
   }, [resume, failed])
 
-  const current = file?.id === resume.id ? file : null
-  const choose = (version) => {
+  const current = file?.source === resume.live ? file : null
+  const choose = (change) => {
     setFailed(false)
-    setResume(version)
+    setChoice((before) => ({ ...before, ...change }))
   }
 
   return (
     <div className="resume">
       <div className="resume__bar">
-        <div className="resume__versions" role="group" aria-label="Resume version">
-          {resumes.map((version) => (
-            <button
-              key={version.id}
-              type="button"
-              aria-pressed={version.id === resume.id}
-              onClick={() => choose(version)}
-            >
-              {version.label}
-            </button>
-          ))}
-        </div>
+        <Choice label="Resume version" options={resumes} chosen={role} onChoose={(id) => choose({ role: id })} />
+        <Choice label="Resume design" options={role.designs} chosen={resume} onChoose={(id) => choose({ design: id })} />
         {current && (
           <>
             <a className="push-button" href={current.url} target="_blank" rel="noreferrer" aria-label="Open resume in a new tab">
               Open
             </a>
-            <a className="push-button" href={current.url} download={`${fullName} - ${resume.label} Resume.pdf`}>
+            <a className="push-button" href={current.url} download={`${fullName} - ${role.label} Resume.pdf`}>
               Download
             </a>
           </>
@@ -63,7 +67,7 @@ export default function Resume() {
           </button>
         </div>
       ) : current ? (
-        <ResumePages key={current.id} blob={current.blob} label={resume.label} onFail={fail} />
+        <ResumePages key={current.source} blob={current.blob} label={role.label} onFail={fail} />
       ) : (
         <p className="resume__loading" role="status">
           Loading resume…

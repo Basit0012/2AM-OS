@@ -1,4 +1,4 @@
-// Everything personal lives in this file, apart from the two PDFs named under `resumes`.
+// Everything personal lives in this file, apart from the PDFs named under `resumes`.
 // The facts match Desktop/Basit-Portfolio (cv/facts.mjs and src/content/data.ts), so change both together.
 // This site is public: no phone number, home address or private email here.
 
@@ -29,9 +29,24 @@ export const profile = {
 
   // `live` is the PDF in the portfolio's repo, so a CV pushed there shows up here by itself.
   // `copy` is a spare in public/, used only when `live` can't be reached.
+  // The first design of each resume is the one shown first.
   resumes: [
-    { id: 'software', label: 'Software', live: liveCv('Md_Abdul_Basit_Resume_Software_Engineer.pdf'), copy: '/resume-software.pdf' },
-    { id: 'games', label: 'Games', live: liveCv('Md_Abdul_Basit_Resume_Game_Developer.pdf'), copy: '/resume-games.pdf' },
+    {
+      id: 'software',
+      label: 'Software',
+      designs: [
+        { id: 'designed', label: 'Designed', live: liveCv('Md_Abdul_Basit_Software_Developer.pdf'), copy: '/resume-software-designed.pdf' },
+        { id: 'plain', label: 'Plain', live: liveCv('Md_Abdul_Basit_Resume_Software_Engineer.pdf'), copy: '/resume-software.pdf' },
+      ],
+    },
+    {
+      id: 'games',
+      label: 'Games',
+      designs: [
+        { id: 'designed', label: 'Designed', live: liveCv('Md_Abdul_Basit_Unity_Game_Developer.pdf'), copy: '/resume-games-designed.pdf' },
+        { id: 'plain', label: 'Plain', live: liveCv('Md_Abdul_Basit_Resume_Game_Developer.pdf'), copy: '/resume-games.pdf' },
+      ],
+    },
   ],
 
   skills: {
