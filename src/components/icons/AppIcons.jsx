@@ -98,3 +98,25 @@ export const LinkedInIcon = () => (
     <FaLinkedinIn x="24" y="22" size="52" color="#fff" />
   </Tile>
 )
+
+// The two below sit on the desktop, so they have a shape of their own instead of a tile.
+export const FolderIcon = () => (
+  <Tile>
+    <Fade id="folder-front" from="#7fcbff" to="#3b9df2" />
+    <path d="M6 26a7 7 0 0 1 7-7h22a7 7 0 0 1 5 2l6 6h41a7 7 0 0 1 7 7v14H6z" fill="#2b86dd" />
+    <rect x="6" y="34" width="88" height="50" rx="7" fill="url(#folder-front)" />
+    <path d="M13 34.5h74" stroke="#b5e1ff" strokeWidth="1.5" strokeLinecap="round" />
+  </Tile>
+)
+
+export const DocumentIcon = () => (
+  <Tile>
+    <path d="M20 8h42l20 20v62a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#fff" />
+    <path d="M62 8l20 20H66a4 4 0 0 1-4-4z" fill="#cfd4dc" />
+    <path d="M27 26h22" stroke="#2c313a" strokeWidth="5" strokeLinecap="round" />
+    <path d="M27 38h42M27 47h42M27 56h28" stroke="#c6cad2" strokeWidth="3" strokeLinecap="round" />
+    <text x="49" y="83" textAnchor="middle" fontSize="17" fontWeight="700" fill="#e0303a">
+      PDF
+    </text>
+  </Tile>
+)
