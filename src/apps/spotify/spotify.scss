@@ -1,0 +1,36 @@
+.spotify {
+  position: relative;
+  height: 100%;
+
+  &__loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    font-size: 0.9375rem;
+
+    svg {
+      font-size: 2.5rem;
+      color: #1ed760;
+    }
+  }
+
+  iframe {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    // Without this the browser paints white behind the frame, because the page is dark.
+    color-scheme: normal;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  &[data-loaded='true'] iframe {
+    opacity: 1;
+  }
+}

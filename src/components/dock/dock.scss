@@ -1,0 +1,121 @@
+.dock-area {
+  position: absolute;
+  inset: auto 0 10px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dock {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  // Fixed height: icons grow out of the top instead of stretching the bar.
+  height: calc(var(--icon) + 18px);
+  padding: 9px 11px;
+  border-radius: 21px;
+  background-color: rgba(120, 140, 175, 0.24);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.17),
+    0 12px 32px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(26px) saturate(1.6);
+  pointer-events: auto;
+
+  &__slot {
+    position: relative;
+    flex: none;
+  }
+
+  &__button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 22.5%;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+
+    &:active .dock__tile {
+      filter: brightness(0.7);
+    }
+  }
+
+  &__tile {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 22.5%;
+    overflow: hidden;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.32);
+    transition: filter 0.15s;
+
+    > svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    // The thin bright rim that macOS icons have.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.28);
+    }
+  }
+
+  &__divider {
+    align-self: center;
+    flex: none;
+    width: 1px;
+    height: 70%;
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  &__dot {
+    position: absolute;
+    bottom: -6.5px;
+    left: calc(50% - 2px);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    opacity: 0;
+    transition: opacity 0.3s;
+
+    &[data-running='true'] {
+      opacity: 1;
+    }
+  }
+
+  &__label {
+    position: absolute;
+    bottom: calc(100% + 0.75rem);
+    left: 50%;
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    background: rgba(40, 40, 40, 0.92);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+      0 4px 14px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .dock-area {
+    bottom: 8px;
+  }
+
+  .dock {
+    gap: 6px;
+    padding: 9px 10px;
+    border-radius: 18px;
+  }
+}

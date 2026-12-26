@@ -1,0 +1,31 @@
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  background: #000;
+
+  &__logo {
+    font-size: 5.5rem;
+    line-height: 0;
+  }
+
+  &__track {
+    width: 13rem;
+    height: 5px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  &__bar {
+    height: 100%;
+    border-radius: inherit;
+    background: #fff;
+    transform-origin: left;
+  }
+}

@@ -1,0 +1,21 @@
+.profile {
+  padding: 18px 22px 28px;
+  font-size: 0.8438rem;
+  line-height: 1.65;
+
+  pre {
+    overflow: visible !important;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+    white-space: pre-wrap !important;
+    overflow-wrap: break-word;
+  }
+
+  // The highlighter italicises doc comments' names inconsistently, so keep them plain.
+  .hljs-comment * {
+    color: inherit;
+  }
+}

@@ -1,0 +1,187 @@
+.window-frame--glide {
+  transition:
+    transform var(--glide),
+    width var(--glide),
+    height var(--glide);
+}
+
+.window-genie {
+  height: 100%;
+  // The warp matrix is built from the top-left corner.
+  transform-origin: 0 0;
+}
+
+.mac-window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--window-bg);
+  color: var(--text);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 10px 26px rgba(0, 0, 0, 0.35);
+  transition: box-shadow 0.3s;
+  outline: none;
+
+  &.is-active {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.17),
+      0 22px 60px rgba(0, 0, 0, 0.55);
+  }
+
+  &.is-dragging {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.2),
+      0 36px 90px rgba(0, 0, 0, 0.7);
+  }
+
+  // In a background window the first click should focus it, not land inside a frame.
+  &:not(.is-active) iframe {
+    pointer-events: none;
+  }
+
+  &__content {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+  }
+}
+
+.app-failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  padding: 24px;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+// Three columns with equal sides, so the title sits in the true centre of the window.
+.title-bar {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  height: 38px;
+  padding-inline: 13px;
+  background-color: var(--titlebar-bg);
+  border-bottom: 1px solid var(--hairline);
+  user-select: none;
+  cursor: default;
+
+  &__dots {
+    display: flex;
+    justify-self: start;
+    gap: 0.5rem;
+  }
+
+  &__title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.55;
+    transition: opacity 0.3s;
+  }
+}
+
+.is-active .title-bar__title {
+  opacity: 1;
+}
+
+.dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background-color: #4a4a4a;
+  transition:
+    background-color 0.25s,
+    filter 0.1s;
+
+  // A larger hit area than the dot itself.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -8px -4px;
+  }
+
+  svg {
+    width: 13px;
+    height: 13px;
+    color: rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    transition: opacity 0.12s;
+  }
+
+  &--zoom svg {
+    width: 8px;
+    height: 8px;
+    stroke-width: 3;
+  }
+
+  &:active {
+    filter: brightness(0.75);
+  }
+}
+
+.is-active .dot:not(:disabled),
+.title-bar__dots:hover .dot:not(:disabled) {
+  &.dot--close {
+    background-color: #ff5f57;
+  }
+
+  &.dot--minimize {
+    background-color: #febc2e;
+  }
+
+  &.dot--zoom {
+    background-color: #28c840;
+  }
+}
+
+.title-bar__dots:hover .dot:not(:disabled) svg,
+.dot:focus-visible svg {
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .mac-window {
+    border-radius: 0;
+  }
+
+  .title-bar {
+    height: 44px;
+
+    &__dots {
+      gap: 0.9rem;
+    }
+  }
+
+  .dot {
+    width: 17px;
+    height: 17px;
+
+    &::after {
+      inset: -14px -7px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window-frame--glide {
+    transition: none;
+  }
+}

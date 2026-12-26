@@ -1,0 +1,51 @@
+.resume {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  &__bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--sidebar-bg);
+    white-space: nowrap;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 0.8125rem;
+  }
+
+  &__versions {
+    display: flex;
+    padding: 2px;
+    margin-right: auto;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.09);
+
+    button {
+      height: 24px;
+      padding-inline: 12px;
+      border-radius: 0.4rem;
+      cursor: default;
+      transition: background-color 0.2s;
+
+      &[aria-pressed='true'] {
+        background: rgba(255, 255, 255, 0.2);
+        color: var(--text);
+      }
+    }
+  }
+
+  iframe {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: #2a2a2a;
+  }
+}
+
+@media (max-width: 420px) {
+  .resume__bar .push-button {
+    padding-inline: 11px;
+  }
+}

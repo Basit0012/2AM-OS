@@ -1,0 +1,72 @@
+.terminal {
+  height: 100%;
+  overflow: auto;
+  padding: 12px 16px;
+  background-color: #17181b;
+  color: #e6e6e6;
+  font-family: var(--font-mono);
+  font-size: 0.8438rem;
+  line-height: 1.55;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+
+  pre {
+    font: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  &__entry {
+    margin-bottom: 0.6rem;
+    animation: terminal-print 0.22s ease-out;
+  }
+
+  &__prompt {
+    flex: none;
+    color: #5fd38d;
+  }
+
+  &__error {
+    color: #ff7b72;
+  }
+
+  &__line {
+    display: flex;
+    gap: 0.6rem;
+
+    input {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      color: inherit;
+      caret-color: #c8c8cc;
+      background: none;
+      border: none;
+      outline: none;
+    }
+  }
+}
+
+@keyframes terminal-print {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (max-width: 767px) {
+  .terminal {
+    font-size: 0.8125rem;
+
+    // Below 16px, iOS zooms the page when the field is focused.
+    &__line input {
+      font-size: 1rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal__entry {
+    animation: none;
+  }
+}

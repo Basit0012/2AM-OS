@@ -1,0 +1,76 @@
+.desktop {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+
+  &__wallpaper {
+    position: absolute;
+    inset: 0;
+    background: url(/andromeda-wallpaper.avif) center / cover no-repeat;
+  }
+
+  &__windows {
+    position: absolute;
+    inset: var(--menubar-height) 0 0;
+    // Its own stacking context, so windows never climb over the dock or menu bar.
+    z-index: 1;
+    pointer-events: none; // each window turns this back on, so the desktop behind stays clickable
+  }
+}
+
+.intro {
+  position: absolute;
+  top: calc(var(--menubar-height) + 28px);
+  left: 36px;
+  max-width: 24rem;
+  text-shadow: 0 1px 18px rgba(4, 14, 40, 0.55);
+
+  h1 {
+    margin-left: -0.05em; // lines the B up with the text under it
+    font-size: clamp(5.5rem, 9.5vw, 9rem);
+    font-weight: 650;
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+  }
+
+  &__role {
+    margin-top: 14px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  &__status {
+    margin-top: 4px;
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+    text-shadow: none;
+
+    .push-button:not(.push-button--primary) {
+      background-color: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(16px);
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.26);
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .intro {
+    left: 24px;
+    right: 24px;
+
+    &__role {
+      font-size: 1.125rem;
+    }
+  }
+}
