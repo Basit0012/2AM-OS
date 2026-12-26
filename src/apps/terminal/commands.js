@@ -95,9 +95,7 @@ export const commands = {
     run: ([name = ''], { open }) => {
       const app = getApp(name.toLowerCase())
       if (!app) return `Usage: open <app>\nApps: ${apps.map(({ id }) => id).join(', ')}`
-      if (app.component) open(app.id)
-      else if (app.href.startsWith('mailto:')) window.location.assign(app.href)
-      else visit(app.href)
+      open(app.id)
       return `Opening ${app.label}…`
     },
   },
