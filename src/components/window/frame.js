@@ -6,13 +6,11 @@ const DOCK_SPACE = 94
 const MOBILE_DOCK_SPACE = 70
 const MARGIN = 10
 const CASCADE = 34
-const INTRO_WIDTH = 400 // on wide screens, windows first open clear of the name on the desktop
 const REACHABLE = 120 // px of a title bar that must stay on screen
 
 export function initialFrame(size, slot, viewport) {
   const areaHeight = viewport.height - MENUBAR_HEIGHT - DOCK_SPACE
   const width = Math.min(size.width, viewport.width - MARGIN * 2)
-  const left = viewport.width >= 1280 ? INTRO_WIDTH : 0
   const height = Math.min(size.height, areaHeight - MARGIN * 2)
   // Start just up and left of centre, then step down and right for each slot.
   const offset = ((slot % 5) - 1) * CASCADE
@@ -20,7 +18,7 @@ export function initialFrame(size, slot, viewport) {
   return {
     width,
     height,
-    x: fit(left + (viewport.width - left - width) / 2 + offset, viewport.width - width - MARGIN),
+    x: fit((viewport.width - width) / 2 + offset, viewport.width - width - MARGIN),
     y: fit((areaHeight - height) / 2 + offset, areaHeight - height - MARGIN),
   }
 }
