@@ -174,7 +174,7 @@ export const projects = [
     period: 'Dec 2026',
     description:
       'This site. A Mac-style desktop in the browser with draggable windows, a magnifying dock and a working terminal.',
-    image: '/projects/contexa-os.jpg',
+    image: '/projects/contexa-os.webp',
     tags: ['React', 'Motion', 'Sass', 'Vite'],
     repo: repo('Contexa-OS'),
   },
