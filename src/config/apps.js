@@ -1,5 +1,6 @@
 import { lazy } from 'react'
 import {
+  BrowserIcon,
   CalendarIcon,
   LinkedInIcon,
   MailIcon,
@@ -22,6 +23,14 @@ export const apps = [
     icon: ProjectsIcon,
     size: { width: 900, height: 620 },
     component: lazy(() => import('../apps/projects/Projects')),
+  },
+  {
+    id: 'browser',
+    label: 'Browser',
+    title: 'Browser',
+    icon: BrowserIcon,
+    size: { width: 980, height: 660 },
+    component: lazy(() => import('../apps/browser/Browser')),
   },
   {
     id: 'profile',

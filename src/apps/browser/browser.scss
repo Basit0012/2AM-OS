@@ -1,0 +1,457 @@
+.browser {
+  // The layout follows the window's width, not the screen's.
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-size: 0.8125rem;
+
+  &__tabs {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px 0;
+    background: #19191b;
+  }
+
+  &__tool {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    color: #d6d6db;
+    cursor: default;
+    transition: background-color 0.12s;
+
+    svg {
+      font-size: 1rem;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    &:active {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+  }
+
+  &__bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 8px;
+    background: var(--titlebar-bg);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  &__address {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 30px;
+    margin-inline: 6px;
+    padding-inline: 11px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.32);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+
+    svg {
+      flex: none;
+      color: var(--text-dim);
+    }
+
+    &:focus-within {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      outline: none;
+      text-overflow: ellipsis;
+
+      &::placeholder {
+        color: var(--text-dim);
+      }
+    }
+  }
+
+  &__view {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+
+  &__page {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  iframe {
+    flex: 1;
+    display: block;
+    width: 100%;
+    min-height: 0;
+    border: none;
+    // Pages are written for a white page unless they say otherwise.
+    color-scheme: light;
+
+    &[data-loaded='true'] {
+      background: #fff;
+    }
+  }
+
+  // Sits behind the page, which covers it as soon as it has something to show.
+  &__loading {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    font-size: 0.875rem;
+    color: #55555c;
+  }
+
+  &__progress {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    pointer-events: none;
+    animation: browser-progress 7s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+
+    &[data-done='true'] {
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+  }
+
+  &__hint {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 12px;
+    background: var(--sidebar-bg);
+    border-top: 1px solid var(--hairline);
+    font-size: 0.75rem;
+    color: #c6c6cb;
+
+    a {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #6cb6ff;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__notice {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      max-width: 40ch;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: #c6c6cb;
+    }
+
+    .push-button {
+      margin-top: 8px;
+    }
+  }
+
+  &__video {
+    display: flex;
+    gap: 8px;
+    width: min(100%, 400px);
+    margin-top: 8px;
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding-inline: 11px;
+      border: none;
+      border-radius: 7px;
+      font: inherit;
+      font-size: 0.875rem;
+      color: inherit;
+      background: rgba(0, 0, 0, 0.32);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+      outline: none;
+
+      &::placeholder {
+        color: var(--text-dim);
+      }
+
+      &:focus {
+        box-shadow: 0 0 0 2px var(--accent);
+      }
+
+      &[aria-invalid='true'] {
+        box-shadow: 0 0 0 2px #ff6961;
+      }
+    }
+
+    .push-button {
+      margin: 0;
+    }
+  }
+
+  @media (pointer: coarse) {
+    &__video input {
+      font-size: 1rem;
+    }
+
+    &__tool {
+      width: 36px;
+      height: 36px;
+    }
+
+    &__address {
+      height: 38px;
+
+      // Below 16px, iPhones zoom the page when the field is tapped.
+      input {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  @container (max-width: 420px) {
+    &__address {
+      margin-inline: 2px;
+    }
+  }
+}
+
+.tab {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 32px;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  color: #b4b4bb;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  &[data-active='true'] {
+    color: var(--text);
+    background: var(--titlebar-bg);
+  }
+
+  &__name {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    height: 100%;
+    padding-left: 11px;
+    cursor: default;
+
+    svg {
+      flex: none;
+    }
+
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+      border-radius: 8px;
+    }
+  }
+
+  &__close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-inline: 2px 5px;
+    border-radius: 6px;
+    cursor: default;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+}
+
+.start {
+  align-items: center;
+  justify-content: safe center;
+  gap: 22px;
+  padding: 24px;
+  overflow: auto;
+  background: #04130f center / cover no-repeat;
+
+  &__time {
+    font-size: 4rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(100%, 440px);
+    height: 44px;
+    padding-inline: 15px;
+    border-radius: 12px;
+    background: rgba(12, 20, 22, 0.72);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+
+    &:focus-within {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    svg {
+      flex: none;
+      font-size: 1rem;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      font: inherit;
+      font-size: 1rem;
+      color: inherit;
+      background: none;
+      border: none;
+      outline: none;
+
+      &::placeholder {
+        color: #c9d2d2;
+      }
+    }
+  }
+
+  &__sites {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 76px));
+    gap: 8px;
+    justify-content: center;
+    width: 100%;
+    list-style: none;
+
+    button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      padding: 8px 2px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+      cursor: default;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      &:active span {
+        filter: brightness(0.8);
+      }
+    }
+
+    span {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      font-size: 1.375rem;
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+  }
+
+  @container (max-width: 720px) {
+    &__sites {
+      grid-template-columns: repeat(4, minmax(0, 76px));
+    }
+  }
+}
+
+@keyframes browser-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .browser__progress {
+    animation: none;
+  }
+}

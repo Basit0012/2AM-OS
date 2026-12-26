@@ -26,6 +26,19 @@ export const ProjectsIcon = () => (
   </Tile>
 )
 
+// A shield, because it keeps pages in their place, with a compass to find the way.
+export const BrowserIcon = () => (
+  <Tile>
+    <Fade id="browser-tile" from="#fff" to="#e4e4ea" />
+    <Fade id="browser-shield" from="#ff7a3d" to="#e8291c" />
+    <rect width="100" height="100" fill="url(#browser-tile)" />
+    <path d="M50 11 80 21v27c0 20-12 33-30 41C32 81 20 68 20 48V21z" fill="url(#browser-shield)" />
+    <circle cx="50" cy="46" r="21" fill="none" stroke="#fff" strokeWidth="4" />
+    <path d="M61 35 54 50 39 57 46 42z" fill="#fff" />
+    <circle cx="50" cy="46" r="3" fill="#e8391f" />
+  </Tile>
+)
+
 export const ProfileIcon = () => (
   <Tile>
     <Fade id="profile-strip" from="#ffdf5e" to="#ffc31f" />
