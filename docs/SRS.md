@@ -14,7 +14,7 @@ This document says what the site must do and how to tell when it is done. It cov
 
 ### 1.2 Product summary
 
-A personal site that looks and behaves like a macOS desktop, running in a browser. Visitors open apps from a dock. Each app is a draggable window that shows one part of the owner's work: projects, a profile note, a resume, a playlist and a terminal.
+A personal site that looks and behaves like a macOS desktop, running in a browser. Visitors open apps from a dock. Each app is a draggable window that shows one part of the owner's work: projects, notes about the owner, photos, a resume, a playlist and a terminal.
 
 ### 1.3 Users
 
@@ -72,7 +72,7 @@ Backend, login, a CMS, a file system, and saving window positions between visits
 - **FR-2.1** The menu bar shows the logo, the name of the app in front (Finder when there is none), File, View, Go, Window, Help, a wifi icon, and a clock in the format `Sat Dec 26 3:04 PM`.
 - **FR-2.2** Each menu opens on click. While one is open, hovering another switches to it. Escape or a click outside closes it.
 - **FR-2.3** Menu commands act on the app. Commands with nothing to act on are disabled.
-- **FR-2.4** The dock shows Projects, Browser, Profile, Resume, Spotify, Terminal, Calendar, Mail and LinkedIn, then a divider and the Trash. The calendar icon shows today's date.
+- **FR-2.4** The dock shows Projects, Browser, Notes, Photos, Profile, Resume, Spotify, Terminal, Calendar, Mail and LinkedIn, then a divider and the Trash. The calendar icon shows today's date. On a phone too narrow for one row of icons, the dock has two.
 - **FR-2.5** Clicking an app opens it, restores it if minimised, or focuses it if already open.
 - **FR-2.6** Every dock icon opens a window on this site. None sends the visitor to a page that asks them to sign in.
 - **FR-2.7** A dot marks running apps, and a label names the hovered item.
@@ -103,6 +103,8 @@ Backend, login, a CMS, a file system, and saving window positions between visits
 - **FR-4.9 Trash** Lists the files thrown away and can put them back. Trying to delete one, or empty the Trash, is refused with a joke. Insisting brings new jokes, then the file returns to the desktop. Nothing is ever deleted.
 
 - **FR-4.10 Browser** Tabs, an address bar, Back, Forward and Reload. Typing a web address opens the site, and anything else searches Google. Back and Forward also follow links clicked inside a page. A new tab shows the time, a search box and nine sites that need no account. The first is the portfolio: its own page here until it is online, then the real site. Sites known to refuse being shown inside another site are named, with a link that opens them in a real tab, and every page has that link too. YouTube videos and playlists play from a pasted link, because YouTube keeps the rest of its site out of other sites. A page can't take over the tab this site is in.
+- **FR-4.11 Notes** A list of notes beside the open one, with a search. The notes hold the owner's story, the places they lived, and favourite movies, series, games, sports, songs and comedians. Movies, series and comedians have small posters drawn for this site, and visitors can stamp the ones they have seen, which nothing records. Places are layered scenes to step or travel through. Where the owner lives now is left out. A narrow window shows the list or the note, with a way back.
+- **FR-4.12 Photos** Photos the owner took, in albums. Every photo keeps its shape in the grid. Opening one shows it with its caption, and the arrow keys or buttons move to the next. No photo shows a readable face, number plate or home.
 
 ### FR-5 Terminal
 
@@ -163,7 +165,7 @@ src/
   components/
     boot/  desktop/  dock/  icons/  menubar/  window/
   apps/
-    browser/  calendar/  linkedin/  mail/  profile/  projects/  resume/  spotify/  terminal/  trash/
+    browser/  calendar/  linkedin/  mail/  notes/  photos/  profile/  projects/  resume/  spotify/  terminal/  trash/
   styles/             tokens and global styles
 ```
 

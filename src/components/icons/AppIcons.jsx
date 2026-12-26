@@ -39,11 +39,41 @@ export const BrowserIcon = () => (
   </Tile>
 )
 
+// Curly braces, because the window shows the profile as a file of code.
 export const ProfileIcon = () => (
   <Tile>
-    <Fade id="profile-strip" from="#ffdf5e" to="#ffc31f" />
+    <Fade id="profile-tile" from="#4a4f5a" to="#23262d" />
+    <rect width="100" height="100" fill="url(#profile-tile)" />
+    <path
+      d="M41 25h-4q-9 0-9 9v7q0 9-9 9 9 0 9 9v7q0 9 9 9h4M59 25h4q9 0 9 9v7q0 9 9 9-9 0-9 9v7q0 9-9 9h-4"
+      fill="none"
+      stroke="#8fd0ff"
+      strokeWidth="6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <circle cx="50" cy="50" r="5" fill="#fff" />
+  </Tile>
+)
+
+const petals = ['#f7a11a', '#f4682a', '#e8405f', '#a455b8', '#4c78d8', '#35a5c4', '#58b957', '#c5cf2c']
+
+export const PhotosIcon = () => (
+  <Tile>
+    <rect width="100" height="100" fill="#fff" />
+    <g style={{ mixBlendMode: 'multiply' }}>
+      {petals.map((colour, index) => (
+        <rect key={colour} x="38.5" y="13" width="23" height="38" rx="11.5" fill={colour} fillOpacity="0.88" transform={`rotate(${index * 45} 50 50)`} style={{ mixBlendMode: 'multiply' }} />
+      ))}
+    </g>
+  </Tile>
+)
+
+export const NotesIcon = () => (
+  <Tile>
+    <Fade id="notes-strip" from="#ffdf5e" to="#ffc31f" />
     <rect width="100" height="100" fill="#fbfaf6" />
-    <rect width="100" height="27" fill="url(#profile-strip)" />
+    <rect width="100" height="27" fill="url(#notes-strip)" />
     <path d="M10 35h82" stroke="#c4c0b4" strokeWidth="2.4" strokeDasharray="0 6" strokeLinecap="round" />
     <path d="M14 52h72M14 67h72M14 82h44" stroke="#d3d0c8" strokeWidth="3" strokeLinecap="round" />
   </Tile>

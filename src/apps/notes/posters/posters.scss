@@ -1,0 +1,129 @@
+.poster {
+  display: block;
+  width: 100%;
+  font-family: 'Anton', Impact, sans-serif;
+}
+
+.carousel {
+  container-type: inline-size;
+  margin-block: 6px;
+
+  &__stage {
+    --width: min(136px, 34cqw);
+    --step: min(122px, 21cqw);
+
+    position: relative;
+    height: calc(var(--width) * 1.5 + 34px);
+    overflow: hidden;
+    perspective: 900px;
+    // Up and down still scrolls the note.
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  // Only ever moved and turned, which the graphics card does alone.
+  &__spot {
+    position: absolute;
+    top: 14px;
+    left: calc(50% - var(--width) / 2);
+    display: block;
+    width: var(--width);
+    cursor: default;
+    transform: translate3d(calc(var(--x) * var(--step)), 0, calc(var(--back) * -95px)) rotateY(calc(var(--turn) * 40deg));
+    transition: transform 0.6s cubic-bezier(0.25, 1.25, 0.4, 1);
+    z-index: calc(10 - var(--back));
+    -webkit-tap-highlight-color: transparent;
+    // Dealt in one by one, spinning, each time the note is opened.
+    animation: poster-deal 0.95s calc(0.08s + var(--order) * 0.09s) cubic-bezier(0.2, 1.1, 0.35, 1) backwards;
+  }
+
+  &__card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+    transition: transform 0.18s ease-out;
+
+    // Posters further back are in the shade.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #0b0b0d;
+      opacity: calc(var(--back) * 0.22);
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+
+    .poster {
+      transition: opacity 0.2s;
+    }
+  }
+
+  @media (hover: hover) {
+    &__spot[data-front='true']:hover &__card {
+      transform: perspective(500px) scale(1.04) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg));
+    }
+  }
+
+  // Stays there for keyboards and screen readers. The poster stands in for it.
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  input:focus-visible + &__card,
+  &__spot:focus-visible &__card {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+  }
+
+  input:checked + &__card .poster {
+    opacity: 0.5;
+  }
+
+  &__stamp {
+    position: absolute;
+    inset: 38% 10% auto;
+    border: 3px solid var(--yellow);
+    border-radius: 6px;
+    font: 400 1.75rem / 1.35 'Anton', Impact, sans-serif;
+    text-align: center;
+    text-transform: uppercase;
+    background: rgba(20, 20, 22, 0.82);
+    color: var(--yellow);
+  }
+
+  &__answer p {
+    overflow: hidden;
+    text-align: center;
+    color: var(--yellow);
+  }
+
+  // Every poster stamped: they take a bow, one after the other.
+  &__stage[data-done='true'] &__card {
+    animation: poster-bow 0.6s calc(0.25s + var(--order) * 0.09s) cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__spot,
+    &__card {
+      transition: none;
+      animation: none !important;
+    }
+  }
+}
+
+@keyframes poster-deal {
+  from {
+    opacity: 0;
+    transform: translate3d(calc((var(--order) - 2) * 60px), 160px, -700px) rotateY(200deg) rotateZ(-25deg);
+  }
+}
+
+@keyframes poster-bow {
+  40% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}

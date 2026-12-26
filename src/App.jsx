@@ -5,25 +5,27 @@ import GameCursor from './components/cursor/GameCursor'
 import Desktop from './components/desktop/Desktop'
 import TrashProvider from './context/TrashProvider'
 import WindowsProvider from './context/WindowsProvider'
+import { firstScreenFilled } from './lib/firstScreen'
 
 const BOOTED_KEY = 'macos:booted'
 
 export default function App() {
-  const [booting, setBooting] = useState(() => !sessionStorage.getItem(BOOTED_KEY))
+  // null once the desktop is ready. A reload finishes the bar quickly instead of starting up all over again.
+  const [boot, setBoot] = useState(() => ({ from: firstScreenFilled(), quick: Boolean(sessionStorage.getItem(BOOTED_KEY)) }))
 
   const finishBoot = () => {
     sessionStorage.setItem(BOOTED_KEY, '1')
-    setBooting(false)
+    setBoot(null)
   }
 
   return (
     <MotionConfig reducedMotion="user">
       <WindowsProvider>
         <TrashProvider>
-          <Desktop ready={!booting} onRestart={() => setBooting(true)} />
+          <Desktop ready={!boot} onRestart={() => setBoot({ from: 0, quick: false })} />
         </TrashProvider>
       </WindowsProvider>
-      <AnimatePresence>{booting && <BootScreen key="boot" onDone={finishBoot} />}</AnimatePresence>
+      <AnimatePresence>{boot && <BootScreen key="boot" {...boot} onDone={finishBoot} />}</AnimatePresence>
       <GameCursor />
     </MotionConfig>
   )

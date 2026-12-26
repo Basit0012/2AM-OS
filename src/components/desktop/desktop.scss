@@ -1,3 +1,13 @@
+// The wallpaper, already blurred, in line with the real one behind it. The dock and menu bar use it as their glass:
+// a live blur (backdrop-filter) is worked out again on every frame, and made everything on the site stutter.
+:root {
+  --glass: url(/wallpaper-glass.webp) center / cover fixed no-repeat;
+
+  @media (max-width: 500px) and (orientation: portrait) {
+    --glass: url(/wallpaper-glass-phone.webp) center / cover fixed no-repeat;
+  }
+}
+
 .desktop {
   position: relative;
   height: 100%;

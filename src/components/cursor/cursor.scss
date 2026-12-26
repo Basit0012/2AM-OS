@@ -17,10 +17,12 @@
   --pixel: 1.5px;
 
   position: fixed;
-  top: 0;
-  left: 0;
-  // Above everything, the startup screen included.
-  z-index: 4000;
+  inset: 0 auto auto 0;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
   pointer-events: none;
   will-change: transform;
 

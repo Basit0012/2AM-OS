@@ -1,9 +1,10 @@
 // Where windows sit. Coordinates are relative to the area under the menu bar.
 
+import { dockSize } from '../dock/dockSize'
+
 export const MENUBAR_HEIGHT = 32
 const TITLEBAR_HEIGHT = 38
 const DOCK_SPACE = 94
-const MOBILE_DOCK_SPACE = 70
 const MARGIN = 10
 const CASCADE = 34
 const REACHABLE = 120 // px of a title bar that must stay on screen
@@ -23,9 +24,10 @@ export function initialFrame(size, slot, viewport) {
   }
 }
 
-export function zoomedFrame({ width, height, isMobile }) {
+export function zoomedFrame(viewport) {
+  const { width, height, isMobile } = viewport
   const margin = isMobile ? 0 : MARGIN
-  const dock = isMobile ? MOBILE_DOCK_SPACE : DOCK_SPACE
+  const dock = isMobile ? dockSize(viewport).space : DOCK_SPACE
   return {
     x: margin,
     y: margin,
