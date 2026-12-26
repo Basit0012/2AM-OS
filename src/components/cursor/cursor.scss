@@ -1,0 +1,55 @@
+// Set once a mouse moves, so the normal cursor is only hidden when there is one to replace it.
+// Window edges set their cursor in a style attribute, which is how they keep their resize arrows.
+.has-game-cursor {
+  &,
+  *:not(:where([style*='cursor'])) {
+    cursor: none !important;
+  }
+
+  input,
+  textarea,
+  .resume__text :is(span, br) {
+    cursor: text !important;
+  }
+}
+
+.game-cursor {
+  --pixel: 1.5px;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  // Above everything, the startup screen included.
+  z-index: 4000;
+  pointer-events: none;
+  will-change: transform;
+
+  svg {
+    position: absolute;
+    top: calc(var(--tip-y) * var(--pixel) * -1);
+    left: calc(var(--tip-x) * var(--pixel) * -1);
+    width: calc(var(--columns) * var(--pixel));
+    shape-rendering: crispEdges;
+    // The tip stays on the spot while the rest grows and shrinks.
+    transform-origin: calc(var(--tip-x) * var(--pixel)) calc(var(--tip-y) * var(--pixel));
+    transition: scale 0.12s;
+    animation: cursor-pop 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+
+    &[data-pressed='true'] {
+      scale: 0.82;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg {
+      animation: none;
+      transition: none;
+    }
+  }
+}
+
+@keyframes cursor-pop {
+  from {
+    transform: scale(0.6);
+  }
+}
