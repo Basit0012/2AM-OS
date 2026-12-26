@@ -56,7 +56,7 @@ export const apps = [
     label: 'Spotify',
     title: 'Spotify',
     icon: SpotifyIcon,
-    size: { width: 440, height: 520 },
+    size: { width: 1080, height: 660 },
     ...code(() => import('../apps/spotify/Spotify')),
   },
   {

@@ -17,7 +17,7 @@ npm run dev
 
 ## Change the content
 
-1. Edit `src/config/profile.js`. The name, links, skills, education, projects and playlist are all there, and every window, menu and terminal command reads from it.
+1. Edit `src/config/profile.js`. The name, links, skills, education, projects and playlist are all there, and every window, menu and terminal command reads from it. Songs come from the Spotify playlist itself: `npm run build` copies the current list into `src/config/playlist.json`.
 2. The resumes load from [Basit-Portfolio](https://github.com/Basit0012/Basit-Portfolio/tree/main/public/cv). Push a new CV there under the same file name and it shows up here within about five minutes. The PDFs in `public/` are spares for when GitHub can't be reached.
 3. The files on the desktop are in `src/config/files.js`, and the Trash's jokes are in `src/config/roasts.js`. The browser's start page is in `src/config/sites.js`. When my portfolio goes online, its address goes there too, in `portfolioSite`. The hand the cursor turns into is in `src/config/cursor.js`.
 4. To change the wallpaper, replace `public/catalina-wallpaper.avif`, or change the file name in `src/components/desktop/desktop.scss` and `index.html`.

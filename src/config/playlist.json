@@ -1,0 +1,645 @@
+{
+  "name": "2am in delhi",
+  "cover": "https://mosaic.scdn.co/640/ab67616d00001e021a04831cc728e7d823b7fe3fab67616d00001e02486e6745e64f8a48b9347650ab67616d00001e0282239167ecdf4d8b631d8ad4ab67616d00001e02d30655c6ab42a6a92cfad2b3",
+  "colour": "rgb(155 26 28)",
+  "songs": [
+    {
+      "id": "3Ft9NAozKt7RwZUlH1m6sj",
+      "title": "Luka Chippi",
+      "artists": [
+        "Seedhe Maut",
+        "Bandzo3rd"
+      ],
+      "seconds": 142,
+      "cover": "486e6745e64f8a48b9347650",
+      "explicit": true
+    },
+    {
+      "id": "0V38H9o9KqGkyoMI3GET9X",
+      "title": "TT",
+      "artists": [
+        "Seedhe Maut"
+      ],
+      "seconds": 237,
+      "cover": "d30655c6ab42a6a92cfad2b3",
+      "explicit": true
+    },
+    {
+      "id": "1nZ2O25UgnTFcPz3QrEDwX",
+      "title": "Mrignaini",
+      "artists": [
+        "Karun"
+      ],
+      "seconds": 126,
+      "cover": "1a04831cc728e7d823b7fe3f"
+    },
+    {
+      "id": "1vTeC0Z34lBECwjbJi9JOk",
+      "title": "Haseena",
+      "artists": [
+        "SHASHXNK"
+      ],
+      "seconds": 136,
+      "cover": "82239167ecdf4d8b631d8ad4",
+      "explicit": true
+    },
+    {
+      "id": "3LAs811NWNGUK2YBhLJd8k",
+      "title": "Kaafizyada",
+      "artists": [
+        "Nanku"
+      ],
+      "seconds": 164,
+      "cover": "4d03bf681a0b658b97452db3",
+      "explicit": true
+    },
+    {
+      "id": "1zaDxoxv6CjrS9sLarRs8a",
+      "title": "SHARMEELI",
+      "artists": [
+        "Frappe Ash",
+        "toorjo dey"
+      ],
+      "seconds": 131,
+      "cover": "52aef6a874834c0ab7bcabd4"
+    },
+    {
+      "id": "1RuaPHz4OzywSwofjxJYEK",
+      "title": "Champakali",
+      "artists": [
+        "Arpit Bala",
+        "Natiq",
+        "toorjo dey",
+        "Angad Virk"
+      ],
+      "seconds": 135,
+      "cover": "93732df9ce62f28580bdb40e"
+    },
+    {
+      "id": "2ZqdxikKZXZM8cnwarRaP6",
+      "title": "Best Friend",
+      "artists": [
+        "Arpit Bala",
+        "pho",
+        "Adil",
+        "NEVERSOBER"
+      ],
+      "seconds": 222,
+      "cover": "93732df9ce62f28580bdb40e"
+    },
+    {
+      "id": "5bjVD7hhZwSBWPVsnyLFz6",
+      "title": "Akhiyaan",
+      "artists": [
+        "Noor",
+        "Khan"
+      ],
+      "seconds": 149,
+      "cover": "9d46702e7c55ad73dbd20657"
+    },
+    {
+      "id": "3hOTeF8NEeL1rQjt4QNXbE",
+      "title": "Pyar Ki Si",
+      "artists": [
+        "Nanku",
+        "Lambo Drive"
+      ],
+      "seconds": 193,
+      "cover": "15659de392e002b1ced956f8"
+    },
+    {
+      "id": "0xiPYTz8MA6eQtJOgRiGWk",
+      "title": "Chuppi",
+      "artists": [
+        "Arpit Bala",
+        "sufr",
+        "Adil",
+        "A.O.D.",
+        "Angad Virk"
+      ],
+      "seconds": 253,
+      "cover": "93732df9ce62f28580bdb40e"
+    },
+    {
+      "id": "3OgOVP2bTK17d4iibgXdI9",
+      "title": "Yezdi",
+      "artists": [
+        "Nanku"
+      ],
+      "seconds": 146,
+      "cover": "4d4f174852431ed412943f35"
+    },
+    {
+      "id": "3gixnmepHSsyAuho34rprN",
+      "title": "Khat",
+      "artists": [
+        "Navjot Ahuja"
+      ],
+      "seconds": 296,
+      "cover": "d421c37d9cf4bbee71844c24"
+    },
+    {
+      "id": "3LAs811NWNGUK2YBhLJd8k",
+      "title": "Kaafizyada",
+      "artists": [
+        "Nanku"
+      ],
+      "seconds": 164,
+      "cover": "4d03bf681a0b658b97452db3",
+      "explicit": true
+    },
+    {
+      "id": "21rijXArR2xbazPyQm4jZw",
+      "title": "Jigar",
+      "artists": [
+        "Natkhat"
+      ],
+      "seconds": 164,
+      "cover": "f7b1150b89baf3c495490da2"
+    },
+    {
+      "id": "5nVEyqCENEjXOKdo3l2bV1",
+      "title": "GULABI",
+      "artists": [
+        "Yash Raj Mishra",
+        "Shikriwal",
+        "ANA",
+        "Abhi Shakti"
+      ],
+      "seconds": 220,
+      "cover": "425561ceb06b1ef0b46ff9a7",
+      "explicit": true
+    },
+    {
+      "id": "6RXsBi62pvelMRygEeQyjc",
+      "title": "Itti Si - Nanku Flip",
+      "artists": [
+        "Nanku"
+      ],
+      "seconds": 220,
+      "cover": "22ef83d4622e1ceaa9403e54"
+    },
+    {
+      "id": "2eqUVYJVnlDs8PgOtuOlJm",
+      "title": "High On You",
+      "artists": [
+        "Jind Universe"
+      ],
+      "seconds": 140,
+      "cover": "d968dc9090c04aef184ab00f"
+    },
+    {
+      "id": "0Q9rHyEG7lME4y2Fqtuxgl",
+      "title": "bargad",
+      "artists": [
+        "sufr",
+        "Arpit Bala",
+        "toorjo dey"
+      ],
+      "seconds": 175,
+      "cover": "69ecc359541c8a49aae7716f"
+    },
+    {
+      "id": "2AnT5iXM8ET5kiqBuE8Mpi",
+      "title": "Rakhlo Tum Chupaake",
+      "artists": [
+        "Arpit Bala",
+        "Adil"
+      ],
+      "seconds": 206,
+      "cover": "93732df9ce62f28580bdb40e"
+    },
+    {
+      "id": "40y1QozBRpdIhoMqlqiDc7",
+      "title": "Taaron Se",
+      "artists": [
+        "Arpit Bala",
+        "A.O.D.",
+        "Angad Virk",
+        "Karan Kanchan"
+      ],
+      "seconds": 267,
+      "cover": "93732df9ce62f28580bdb40e"
+    },
+    {
+      "id": "1BWVPe0GWmMXysg0zRePkN",
+      "title": "Kaise Manaye",
+      "artists": [
+        "Arpit Bala",
+        "Adil",
+        "Karan Kanchan",
+        "A.O.D."
+      ],
+      "seconds": 207,
+      "cover": "93732df9ce62f28580bdb40e"
+    },
+    {
+      "id": "4iAeLDV8xWNnMNoknptrgZ",
+      "title": "Itti Si",
+      "artists": [
+        "Natiq",
+        "toorjo dey",
+        "Nanku"
+      ],
+      "seconds": 195,
+      "cover": "8007f335b3e3b37b44cef5e9"
+    },
+    {
+      "id": "3a0cGrLF6Ac1QqG3PCoIDY",
+      "title": "SHARMEELI",
+      "artists": [
+        "Frappe Ash",
+        "toorjo dey"
+      ],
+      "seconds": 131,
+      "cover": "0431e6d85d7f84bef9939e63"
+    },
+    {
+      "id": "05PON9D5ABb59tef3WUQhC",
+      "title": "Mrignaini",
+      "artists": [
+        "Karun",
+        "Nanku"
+      ],
+      "seconds": 126,
+      "cover": "ca977330eb9e8433a3096434"
+    },
+    {
+      "id": "4N1dL2QsTVlucOQ4Gg9rl1",
+      "title": "Kamikaze",
+      "artists": [
+        "Nanku",
+        "Faizan"
+      ],
+      "seconds": 171,
+      "cover": "81dc9b3d0851088aaee87840",
+      "explicit": true
+    },
+    {
+      "id": "3ue7PTXmpCbn3LXfkZWxll",
+      "title": "Madira",
+      "artists": [
+        "Seedhe Maut",
+        "Hurricane",
+        "DL91 Era"
+      ],
+      "seconds": 170,
+      "cover": "a9e75a1283dfda275de82714",
+      "explicit": true
+    },
+    {
+      "id": "4ZWoJ4tRi74mHHnItB3k9h",
+      "title": "Piche Tere",
+      "artists": [
+        "Kunwarr",
+        "Dishant"
+      ],
+      "seconds": 120,
+      "cover": "0a06a434436e86092654697c"
+    },
+    {
+      "id": "7h79u6jChrCZfnwCnt20LF",
+      "title": "Ik Kudi",
+      "artists": [
+        "wolf.cryman",
+        "Arpit Bala"
+      ],
+      "seconds": 231,
+      "cover": "360805061c7f2fc75e631d7c"
+    },
+    {
+      "id": "3anHs4ijBd3Iw0E0fBPwtH",
+      "title": "Kashish",
+      "artists": [
+        "Ashish Bhatia",
+        "Omkar Singh",
+        "Kashish Ratnani"
+      ],
+      "seconds": 193,
+      "cover": "78a554c1a4571acbeb8d4cf0"
+    },
+    {
+      "id": "0wHYuCTWPntEgWiUVED4wB",
+      "title": "Aarzu",
+      "artists": [
+        "Noor",
+        "Khan",
+        "Madhurxo"
+      ],
+      "seconds": 188,
+      "cover": "0c28f02f30c669201ac4471d"
+    },
+    {
+      "id": "0mIN35QnVz5nl0DfpHBhmy",
+      "title": "Bikhra",
+      "artists": [
+        "Abdul Hannan"
+      ],
+      "seconds": 178,
+      "cover": "f400e9110c5e64f95fe35063"
+    },
+    {
+      "id": "1jwSHprYPkvenDY0CZNUEI",
+      "title": "Pyari Amaanat",
+      "artists": [
+        "Arpit Bala",
+        "A.O.D.",
+        "Angad Virk"
+      ],
+      "seconds": 189,
+      "cover": "93732df9ce62f28580bdb40e"
+    },
+    {
+      "id": "7xLQMDfhDx7dbShZ3tjoCX",
+      "title": "Bure Din",
+      "artists": [
+        "Seedhe Maut",
+        "Mick Jenkins"
+      ],
+      "seconds": 265,
+      "cover": "42a82cd579641b661a9f0298",
+      "explicit": true
+    },
+    {
+      "id": "0PQCaJpJm0CLEkUW2V0uf2",
+      "title": "Bhala Kyun",
+      "artists": [
+        "DOTM"
+      ],
+      "seconds": 165,
+      "cover": "557d2fee9d1d6f1ba05cb6e8"
+    },
+    {
+      "id": "3pbTJnouuuSp5rwVAvdoxQ",
+      "title": "Downers at Dusk",
+      "artists": [
+        "Talha Anjum",
+        "Umair"
+      ],
+      "seconds": 256,
+      "cover": "14ad6d31f65c3dcc328b89d7",
+      "explicit": true
+    },
+    {
+      "id": "2OuL43cBc4phuvcU4vZcXP",
+      "title": "Zimmedaar",
+      "artists": [
+        "Paradox",
+        "A.O.D.",
+        "Arpit Bala"
+      ],
+      "seconds": 185,
+      "cover": "d7b026fad48dabc54d7ede53"
+    },
+    {
+      "id": "20Mz3oqOnwo8HdJ9eLok8k",
+      "title": "Cold Hours",
+      "artists": [
+        "aleemrk",
+        "Umair"
+      ],
+      "seconds": 206,
+      "cover": "ac5238287f48ccbd42dfa037"
+    },
+    {
+      "id": "5TZh6RFBz3PUTP56hej65q",
+      "title": "Afsanay",
+      "artists": [
+        "Talhah Yunus",
+        "Talha Anjum"
+      ],
+      "seconds": 343,
+      "cover": "bb88ee4a9970b012e887b498"
+    },
+    {
+      "id": "10BDZHbK0DHZ80UCTD4uU8",
+      "title": "Kapil Sharma",
+      "artists": [
+        "whysoKai",
+        "Parv Music",
+        "SickLot",
+        "Revant"
+      ],
+      "seconds": 228,
+      "cover": "08595fc66b6db852f240eb55",
+      "explicit": true
+    },
+    {
+      "id": "6KaYIKJtSnkemZ7f3Hht8v",
+      "title": "DUNIYA KA SHAANA",
+      "artists": [
+        "sai"
+      ],
+      "seconds": 132,
+      "cover": "acd5b453ccdf9e978d2461a6",
+      "explicit": true
+    },
+    {
+      "id": "1alInstEk6TQMuPyjCgI4K",
+      "title": "Raat Ki Rani",
+      "artists": [
+        "Seedhe Maut"
+      ],
+      "seconds": 211,
+      "cover": "9750614dd177fa9137726f07",
+      "explicit": true
+    },
+    {
+      "id": "3pw372eLXE897xj74701F6",
+      "title": "Clones",
+      "artists": [
+        "Young Stunners",
+        "Jokhay",
+        "Velo Sound Station"
+      ],
+      "seconds": 182,
+      "cover": "354f6c8b184a87f12a0bf7d0"
+    },
+    {
+      "id": "5W17yyFN1l8JL5MNUCvrYS",
+      "title": "Hola Amigo",
+      "artists": [
+        "KR$NA",
+        "Seedhe Maut",
+        "Umair"
+      ],
+      "seconds": 226,
+      "cover": "6c2e4b8e059ba4f08b740f68",
+      "explicit": true
+    },
+    {
+      "id": "6xr4S4BNFVaHlwlkYzyj6R",
+      "title": "11K",
+      "artists": [
+        "Seedhe Maut"
+      ],
+      "seconds": 174,
+      "cover": "486e6745e64f8a48b9347650",
+      "explicit": true
+    },
+    {
+      "id": "0Z5S4yrNQHLA4qqpz4ZSYy",
+      "title": "SHUTDOWN",
+      "artists": [
+        "Seedhe Maut"
+      ],
+      "seconds": 116,
+      "cover": "6dd7c0c8c3d4c9f26ad8dc42",
+      "explicit": true
+    },
+    {
+      "id": "3kf67gPo2TR6v0QRF2z2Bi",
+      "title": "Cha Chi",
+      "artists": [
+        "Seedhe Maut",
+        "Hurricane",
+        "DL91 Era",
+        "Calm",
+        "Ab 17",
+        "Bhaskar",
+        "OG Lucifer"
+      ],
+      "seconds": 155,
+      "cover": "a9e75a1283dfda275de82714",
+      "explicit": true
+    },
+    {
+      "id": "7CVw4gVPpH1TPQttQGVmhZ",
+      "title": "Maharani",
+      "artists": [
+        "Karun",
+        "Lambo Drive",
+        "Arpit Bala",
+        "GHILDIYAL"
+      ],
+      "seconds": 390,
+      "cover": "8135a97b46c56e305f07edd7",
+      "explicit": true
+    },
+    {
+      "id": "32b4c1nr1MmuV3zQlUFuj4",
+      "title": "WuShang Clan",
+      "artists": [
+        "Dank Rishu",
+        "Foosie Gang",
+        "Adil"
+      ],
+      "seconds": 157,
+      "cover": "94627173d14d1191be8ce364",
+      "explicit": true
+    },
+    {
+      "id": "1vFAd3zyjNCcuAPcOJF9f3",
+      "title": "Natkhat",
+      "artists": [
+        "Seedhe Maut"
+      ],
+      "seconds": 192,
+      "cover": "de3e6e16cf45b2a0c8695ca6",
+      "explicit": true
+    },
+    {
+      "id": "2NN6McD1PuhTuRZYnFEDVS",
+      "title": "Jeenedo",
+      "artists": [
+        "Nanku"
+      ],
+      "seconds": 220,
+      "cover": "4d03bf681a0b658b97452db3"
+    },
+    {
+      "id": "1p2gLYTKWepMg5zA782o2T",
+      "title": "KODAK",
+      "artists": [
+        "King",
+        "Seedhe Maut"
+      ],
+      "seconds": 363,
+      "cover": "1c3ad73005be2b51238dcb2c",
+      "explicit": true
+    },
+    {
+      "id": "74OLOExKFTkqXd0HAonS7k",
+      "title": "Aajkal",
+      "artists": [
+        "Nanku",
+        "Natiq"
+      ],
+      "seconds": 99,
+      "cover": "4d03bf681a0b658b97452db3"
+    },
+    {
+      "id": "1NhhGTfSg47FR6j1Mldaa6",
+      "title": "SUROOR",
+      "artists": [
+        "Frappe Ash",
+        "toorjo dey",
+        "Akash Raturi"
+      ],
+      "seconds": 152,
+      "cover": "52aef6a874834c0ab7bcabd4",
+      "explicit": true
+    },
+    {
+      "id": "10TMrGcgG5TUfnU37Lc7Di",
+      "title": "Bura",
+      "artists": [
+        "Farak",
+        "Thugs from Overseas",
+        "10A"
+      ],
+      "seconds": 139,
+      "cover": "c279ac2b7df7d25b69d08595"
+    },
+    {
+      "id": "2bBTGiJuHht3Sv72kcVLqQ",
+      "title": "Chota Sa Fasana",
+      "artists": [
+        "Arijit Singh"
+      ],
+      "seconds": 244,
+      "cover": "f07f0455c6cc38f14105acfb"
+    },
+    {
+      "id": "6q7bXTv3yBedHblKRoC5uu",
+      "title": "Kadam",
+      "artists": [
+        "Prateek Kuhad"
+      ],
+      "seconds": 215,
+      "cover": "f07f0455c6cc38f14105acfb"
+    },
+    {
+      "id": "6l1VsKiMyaUWElFrM1rsuu",
+      "title": "Saansein",
+      "artists": [
+        "Prateek Kuhad"
+      ],
+      "seconds": 266,
+      "cover": "f07f0455c6cc38f14105acfb"
+    },
+    {
+      "id": "2dZCy8ZNoevYwrqCcZWxcq",
+      "title": "Hone Do Jo Hota Hai - From \"Kho Gaye Hum Kahan\"",
+      "artists": [
+        "OAFF",
+        "Savera",
+        "Javed Akhtar",
+        "Lothika"
+      ],
+      "seconds": 184,
+      "cover": "f045d46ce52c8f88beb9401a"
+    },
+    {
+      "id": "7a9pcpMLb9DLq64lPu0y3w",
+      "title": "Teri Yeh Baatein - From \"Kho Gaye Hum Kahan\"",
+      "artists": [
+        "OAFF",
+        "Savera",
+        "Ankur Tewari"
+      ],
+      "seconds": 169,
+      "cover": "f045d46ce52c8f88beb9401a"
+    }
+  ]
+}
