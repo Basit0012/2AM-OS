@@ -1,5 +1,5 @@
 import { motion, useMotionValue } from 'motion/react'
-import { apps, linkApps, windowApps } from '../../config/apps'
+import { apps } from '../../config/apps'
 import { useViewport } from '../../hooks/useViewport'
 import DockItem from './DockItem'
 import './dock.scss'
@@ -19,10 +19,8 @@ export default function Dock({ ready }) {
   const { width, isMobile } = useViewport()
 
   // On phones, shrink the icons until all of them fit.
-  const fitted = Math.floor((width - 84) / apps.length)
+  const fitted = Math.floor((width - 78) / apps.length)
   const iconSize = isMobile ? Math.min(52, fitted) : ICON_SIZE
-
-  const renderItem = (app) => <DockItem key={app.id} app={app} size={iconSize} pointerX={pointerX} />
 
   return (
     <footer className="dock-area">
@@ -36,9 +34,9 @@ export default function Dock({ ready }) {
         onPointerMove={(event) => event.pointerType === 'mouse' && pointerX.set(event.clientX)}
         onPointerLeave={() => pointerX.set(Infinity)}
       >
-        {windowApps.map(renderItem)}
-        <span className="dock__divider" />
-        {linkApps.map(renderItem)}
+        {apps.map((app) => (
+          <DockItem key={app.id} app={app} size={iconSize} pointerX={pointerX} />
+        ))}
       </motion.nav>
     </footer>
   )

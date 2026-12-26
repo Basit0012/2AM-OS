@@ -39,14 +39,8 @@ export default function DockItem({ app, size, pointerX }) {
     if (!isRunning && !reducedMotion) {
       animate(tileRef.current, { y: [0, -24, 0, -9, 0] }, { duration: 0.75, times: [0, 0.3, 0.6, 0.8, 1], ease: 'easeInOut' })
     }
-    if (app.component) open(app.id)
+    open(app.id)
   }
-
-  const isWebLink = app.href?.startsWith('http')
-  const Control = app.href ? 'a' : 'button'
-  const controlProps = app.href
-    ? { href: app.href, ...(isWebLink && { target: '_blank', rel: 'noreferrer' }) }
-    : { type: 'button' }
 
   return (
     <motion.div className="dock__slot" ref={slotRef} variants={itemVariants} style={{ width: springSize, height: springSize }}>
@@ -64,8 +58,8 @@ export default function DockItem({ app, size, pointerX }) {
           </motion.span>
         )}
       </AnimatePresence>
-      <Control
-        {...controlProps}
+      <button
+        type="button"
         className="dock__button"
         aria-label={isRunning ? `${app.label}, running` : app.label}
         onClick={launch}
@@ -77,7 +71,7 @@ export default function DockItem({ app, size, pointerX }) {
         <span ref={tileRef} className="dock__tile">
           <Icon />
         </span>
-      </Control>
+      </button>
       <span className="dock__dot" data-running={isRunning} />
     </motion.div>
   )
