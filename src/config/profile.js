@@ -4,6 +4,7 @@
 
 const github = 'https://github.com/Basit0012'
 const repo = (name) => `${github}/${name}`
+const liveCv = (file) => `https://raw.githubusercontent.com/Basit0012/Basit-Portfolio/main/public/cv/${file}`
 
 export const profile = {
   name: 'Basit',
@@ -22,16 +23,16 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/md-abdul-basit18/',
     x: 'https://x.com/basitxek',
     youtube: 'https://www.youtube.com/@CodexBasit',
-    calendar: 'https://calendar.google.com/',
   },
 
-  // Open a playlist in Spotify, then Share > Embed playlist, and copy the src address.
-  spotifyEmbed:
-    'https://open.spotify.com/embed/playlist/7dOZBg1QwQ77twREnpBVC1?utm_source=generator&theme=0',
+  // The last part of a playlist's address in Spotify. The playlist has to be public.
+  spotifyPlaylist: '7dOZBg1QwQ77twREnpBVC1',
 
+  // `live` is the PDF in the portfolio's repo, so a CV pushed there shows up here by itself.
+  // `copy` is a spare in public/, used only when `live` can't be reached.
   resumes: [
-    { id: 'software', label: 'Software', file: '/resume-software.pdf' },
-    { id: 'games', label: 'Games', file: '/resume-games.pdf' },
+    { id: 'software', label: 'Software', live: liveCv('Md_Abdul_Basit_Resume_Software_Engineer.pdf'), copy: '/resume-software.pdf' },
+    { id: 'games', label: 'Games', live: liveCv('Md_Abdul_Basit_Resume_Game_Developer.pdf'), copy: '/resume-games.pdf' },
   ],
 
   skills: {
@@ -168,13 +169,14 @@ export const projects = [
     repo: repo('Rental-Vehicle-System'),
   },
   {
-    id: 'basits-desktop',
+    id: 'contexa-os',
     group: 'software',
-    title: 'Basit’s Desktop',
+    title: 'Contexa OS',
     period: 'Dec 2026',
     description:
       'This site. A Mac-style desktop in the browser with draggable windows, a magnifying dock and a working terminal.',
-    image: '/projects/basits-desktop.jpg',
+    image: '/projects/contexa-os.jpg',
     tags: ['React', 'Motion', 'Sass', 'Vite'],
+    repo: repo('Contexa-OS'),
   },
 ]
