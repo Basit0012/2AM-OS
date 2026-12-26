@@ -49,7 +49,6 @@ export function useMenus({ onRestart }) {
       },
     ],
     go: [
-      { label: 'Portfolio Website', action: () => visit(profile.links.website) },
       { label: 'GitHub', action: () => visit(profile.links.github) },
       { label: 'X', action: () => visit(profile.links.x) },
       { label: 'YouTube', action: () => visit(profile.links.youtube) },

@@ -61,7 +61,6 @@ export const commands = {
     summary: 'Social links',
     run: () =>
       [
-        `Website:  ${profile.links.website}`,
         `GitHub:   ${profile.links.github}`,
         `LinkedIn: ${profile.links.linkedin}`,
         `X:        ${profile.links.x}`,
@@ -73,13 +72,6 @@ export const commands = {
     run: () => {
       visit(profile.links.github)
       return 'Opening GitHub…'
-    },
-  },
-  website: {
-    summary: 'Open my main portfolio',
-    run: () => {
-      visit(profile.links.website)
-      return 'Opening my portfolio…'
     },
   },
   resume: {

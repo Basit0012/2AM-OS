@@ -18,7 +18,6 @@ export const profile = {
   email: 'basitworks144@gmail.com',
 
   links: {
-    website: 'https://basit0012.github.io/',
     github,
     linkedin: 'https://www.linkedin.com/in/md-abdul-basit18/',
     x: 'https://x.com/basitxek',
