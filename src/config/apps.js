@@ -12,7 +12,7 @@ import {
 import { profile } from './profile'
 
 // The dock, menus, terminal and window manager all read this list.
-// An entry has either a `component` (opens a window) or an `href` (leaves the site).
+// Every app opens inside the desktop, so nobody meets another site's sign-in page.
 export const apps = [
   {
     id: 'projects',
@@ -54,11 +54,30 @@ export const apps = [
     size: { width: 720, height: 460 },
     component: lazy(() => import('../apps/terminal/Terminal')),
   },
-  { id: 'calendar', label: 'Calendar', icon: CalendarIcon, href: profile.links.calendar },
-  { id: 'mail', label: 'Mail', icon: MailIcon, href: `mailto:${profile.email}` },
-  { id: 'linkedin', label: 'LinkedIn', icon: LinkedInIcon, href: profile.links.linkedin },
+  {
+    id: 'calendar',
+    label: 'Calendar',
+    title: 'Calendar',
+    icon: CalendarIcon,
+    size: { width: 720, height: 440 },
+    component: lazy(() => import('../apps/calendar/Calendar')),
+  },
+  {
+    id: 'mail',
+    label: 'Mail',
+    title: 'New Message',
+    icon: MailIcon,
+    size: { width: 600, height: 440 },
+    component: lazy(() => import('../apps/mail/Mail')),
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    title: 'LinkedIn',
+    icon: LinkedInIcon,
+    size: { width: 640, height: 600 },
+    component: lazy(() => import('../apps/linkedin/LinkedIn')),
+  },
 ]
 
-export const windowApps = apps.filter((app) => app.component)
-export const linkApps = apps.filter((app) => app.href)
 export const getApp = (id) => apps.find((app) => app.id === id)
