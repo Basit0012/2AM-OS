@@ -24,7 +24,7 @@ npm run dev
 
 ## Put it online
 
-`.github/workflows/publish.yml` publishes to GitHub Pages, which is free for public repos. In the repo, set Settings > Pages > Source to GitHub Actions, then run "Publish" from the Actions tab.
+Vercel builds the site and puts it live at <https://2am-os.vercel.app> each time something is pushed to `main`.
 
 ## Add an app
 
