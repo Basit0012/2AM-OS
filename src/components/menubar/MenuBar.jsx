@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { FaApple } from 'react-icons/fa'
-import { BsBatteryFull } from 'react-icons/bs'
 import { MdWifi } from 'react-icons/md'
 import { getApp } from '../../config/apps'
 import { useWindows } from '../../context/windowsContext'
+import Battery from './Battery'
 import Clock from './Clock'
 import Menu from './Menu'
 import { useMenus } from './useMenus'
@@ -76,7 +76,7 @@ export default function MenuBar({ ready, onRestart }) {
         ))}
       </nav>
       <div className="menubar__side menubar__side--right">
-        <BsBatteryFull className="menubar__battery" aria-hidden />
+        <Battery />
         <MdWifi className="menubar__wifi" aria-hidden />
         <Clock />
       </div>

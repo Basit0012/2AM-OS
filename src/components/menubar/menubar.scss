@@ -57,11 +57,6 @@
     font-weight: 700;
   }
 
-  &__battery {
-    width: 22px;
-    height: 22px;
-  }
-
   &__wifi {
     width: 17px;
     height: 17px;
@@ -70,6 +65,19 @@
   &__clock {
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
+  }
+}
+
+.battery {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+
+  svg {
+    width: 27px;
+    height: 13px;
+    overflow: visible;
   }
 }
 
@@ -122,6 +130,10 @@
 }
 
 @media (max-width: 560px) {
+  .battery {
+    display: none; // phones already show it
+  }
+
   .menubar {
     font-size: 0.875rem;
 
@@ -129,8 +141,7 @@
     &__menu--file,
     &__menu--view,
     &__menu--window,
-    &__menu--help,
-    &__battery {
+    &__menu--help {
       display: none;
     }
   }
